@@ -76,7 +76,6 @@ create table if not exists public.bm_tracks (
 
 -- ───────────────────────── helper functions
 -- Security definer (so policies don't recurse), kept in a private schema that the REST API does not expose.
--- bm_find_user stays in public on purpose: the app calls it to link a new profile.
 create schema if not exists bm_private;
 revoke all on schema bm_private from public, anon;
 grant usage on schema bm_private to authenticated;
@@ -98,13 +97,6 @@ language sql stable security definer set search_path = public as $$
                  where (student_id = auth.uid() and tutor_id = u) or (tutor_id = auth.uid() and student_id = u));
 $$;
 
--- Look up one user by exact username (to link a new profile). Signed-in users only.
-create or replace function public.bm_find_user(p_username text)
-returns table (id uuid, username text, full_name text)
-language sql stable security definer set search_path = public as $$
-  select u.id, u.username, u.full_name from bm_users u
-  where auth.uid() is not null and u.username = lower(trim(p_username));
-$$;
 
 -- For recordings: may the current user use this bm-audio object? Path = '<tutor_id>/<file>'.
 -- Never fails on other buckets' paths (the uuid cast happens only when the folder looks like a uuid).
@@ -119,8 +111,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Only signed-in users may call the helper functions.
-revoke all on function bm_private.bm_is_member(uuid), bm_private.bm_works_with(uuid), bm_private.bm_is_partner(uuid), public.bm_find_user(text), bm_private.bm_audio_ok(text, text) from public, anon;
-grant execute on function bm_private.bm_is_member(uuid), bm_private.bm_works_with(uuid), bm_private.bm_is_partner(uuid), public.bm_find_user(text), bm_private.bm_audio_ok(text, text) to authenticated;
+revoke all on function bm_private.bm_is_member(uuid), bm_private.bm_works_with(uuid), bm_private.bm_is_partner(uuid), bm_private.bm_audio_ok(text, text) from public, anon;
+grant execute on function bm_private.bm_is_member(uuid), bm_private.bm_works_with(uuid), bm_private.bm_is_partner(uuid), bm_private.bm_audio_ok(text, text) to authenticated;
 
 -- ───────────────────────── row level security
 alter table public.bm_users      enable row level security;
@@ -189,4 +181,5 @@ begin
 end $$;
 
 -- ───────────────────────── cleanup from the first version (helpers used to live in public)
+drop function if exists public.bm_find_user(text);  -- profiles are now linked by the tutor adding the student
 drop function if exists public.bm_is_member(uuid), public.bm_works_with(uuid), public.bm_is_partner(uuid), public.bm_audio_ok(text, text);

@@ -1,6 +1,6 @@
 # בימה · Bimah
 
-Bar mitzvah reading practice between lessons. One student + one tutor share a profile:
+Bar mitzvah reading practice between lessons. The tutor adds each student;
 in the lesson they review last week's practice, then plan next week's tasks and record the tracks;
 at home the student practices the ta'amim and verses and ticks off rounds.
 
@@ -19,14 +19,16 @@ installable as an app (PWA), hosted on GitHub Pages.
 | `sw.js`, `manifest.json`, `icon-*.png` | install-as-app and offline support |
 
 ## Setup (once)
-1. In the Supabase dashboard of the **sax-practice** project, open **SQL Editor**, paste `supabase/setup.sql` and run it.
-   It only creates `bm_*` tables and the private `bm-audio` bucket; the sax app's data is untouched.
+1. Apply `supabase/setup.sql` to the **sax-practice** project (safe to re-run after changes):
+   `supabase db query --remote=ymvbwvdrtqsryexovwhy --yes -f supabase/setup.sql`
+   (or paste it into the dashboard's SQL Editor). It only creates `bm_*` objects and the private `bm-audio` bucket; the sax app's data is untouched.
 2. Authentication → "Confirm email" must stay **off** (it already is for the sax app); usernames are turned into `<username>@bimah.local`.
 3. Publish the folder with GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
 
 ## How it works
-- **Accounts:** username + password. Each person creates their own account; then either side creates a profile by typing the other's username.
-- **Access:** row level security lets only the student and tutor of a profile see its lessons and practice.
+- **Accounts:** a tutor creates an account (username + password), then adds each student with a name, parashah, date and a login for them.
+  The student just logs in. If the student already has an account, entering its username and password links it.
+- **Access:** row level security lets only a student and their tutor see that student's lessons and practice.
   Recordings belong to the tutor and are readable by the tutor's students only.
 - **Recordings** are stored in the private `bm-audio` bucket. Each file is downloaded once per device and kept on the device (IndexedDB),
   so daily replays use no bandwidth and work offline.

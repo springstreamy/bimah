@@ -29,18 +29,21 @@ const I18N = {
     brand: 'Bimah', appTitle: 'Bimah · Bar Mitzvah Practice', loading: 'Loading…',
     signIn: 'Log in', signUp: 'Create account', username: 'Username', password: 'Password', fullName: 'Full name',
     uidHint: 'English letters, digits, . _ -', pwHint: 'At least 6 characters',
-    noAccount: 'New here? Create an account', haveAccount: 'Already have an account? Log in', welcomeTag: 'Bar mitzvah reading practice, between lessons.',
+    noAccount: 'New tutor? Create an account', haveAccount: 'Already have an account? Log in', studentLoginHint: 'Students: your tutor gives you your username and password.', welcomeTag: 'Bar mitzvah reading practice, between lessons.',
     badId: 'The username can use English letters, digits, “.”, “_” and “-” (3–40 characters).', badPw: 'The password needs at least 6 characters.',
     needName: 'Please enter your full name.', wrongLogin: 'Wrong username or password.', taken: 'That username is already taken.',
     confirmOn: 'Email confirmation is switched on in Supabase. Turn off “Confirm email” in Authentication settings.',
     offline: 'No internet connection', offlineTx: 'Your practice is saved in the cloud. Connect to the internet and try again.', retry: 'Try again',
     logout: 'Log out', signedInAs: 'Logged in as {name}',
-    myProfiles: 'My profiles', profilesIntro: 'Each profile pairs one student with one tutor. Both see the same lessons and practice.',
-    noProfiles: 'No profiles yet. Create one to link a student with a tutor.',
-    newProfile: '＋ New profile', newProfileTitle: 'New profile', iAm: 'I am the', asTutor: 'Tutor', asStudent: 'Student',
-    studentUser: 'Student’s username', tutorUser: 'Tutor’s username', otherHint: 'They need to create an account first.',
-    otherNotFound: 'There is no user “{u}”. Ask them to create an account first, then try again.', notYourself: 'That’s your own username.',
-    pairExists: 'This profile already exists.', createProfile: 'Create profile', withX: 'with {name}',
+    myStudents: 'My students', studentsIntro: 'Add each student once. They log in with the username and password you set for them.',
+    noStudents: 'No students yet. Add your first one. (Are you a student? Ask your tutor to add you.)',
+    addStudent: '＋ Add student', addStudentTitle: 'Add a student', studentName: 'Student’s name', parashahLbl: 'Parashah',
+    newUser: 'Username for the student', newPass: 'Password for the student', loginFor: 'Login for the student',
+    addStudentHint: 'Give the student this username and password. If they already have an account, enter its username and password to link it.',
+    addStudentBtn: 'Add student', wrongExisting: 'That username already exists and the password doesn’t match.', alreadyStudent: 'Already your student.',
+    studentAdded: 'Added {name}. Login: {u}', yourAccount: 'Your account', yourName: 'Your name', yourUsername: 'Your username',
+    newPassword: 'New password', changePw: 'Change password', pwChanged: 'Password changed', nameSaved: 'Name saved',
+    withX: 'with {name}',
     shalom: 'Shalom, {name}!', practiceOf: '{name}’s practice', daysToBM: 'days to the bar mitzvah', dayStreak: 'day streak', weekPracticed: 'of this week’s practice',
     lastNotes: '📝 From the lesson · {d}', todaysPractice: 'Today’s practice', doneOf: '{n}/{m} done', nextLesson: 'Next lesson', today: 'Today', toSchedule: 'to be scheduled',
     noLessons: 'No lessons yet. Open the “Lesson” tab to plan the first week.',
@@ -68,8 +71,8 @@ const I18N = {
     preset_full: 'Whole parashah', preset_a: 'Aliyah {n}', preset_maftir: 'Maftir (last 3 verses)', preset_custom: 'Custom range',
     fromVerse: 'From', toVerse: 'To', versesN: '{n} verses',
     alsoHaftarah: 'Also reading the Haftarah', language: 'Language', textSize: 'Hebrew text size',
-    removeProfile: 'Remove this profile', removeConfirm: 'Remove this profile? Its lessons and practice history will be deleted. Recordings stay with the tutor.',
-    switchProfile: 'All profiles', saved: 'Saved',
+    removeStudent: 'Remove this student', removeConfirm: 'Remove this student? Their lessons and practice history will be deleted. Their login and your recordings stay.',
+    allStudents: 'All students', saved: 'Saved',
     lessonTitle: 'Lesson · {date}', step1: 'Review last week', step2: 'Plan next week',
     reviewIntro: 'Go over each task together. Tap a task to open and practice it now.', noPrev: 'No previous lesson yet. This is the first one.',
     verseProgress: 'Verse progress', noDays: 'No practice days yet.', newVerses: 'New verses', newTaamim: 'New ta’amim this week',
@@ -94,18 +97,21 @@ const I18N = {
     brand: 'בִּימָה', appTitle: 'בימה · תרגול לבר מצווה', loading: 'טוען…',
     signIn: 'כניסה', signUp: 'יצירת חשבון', username: 'שם משתמש', password: 'סיסמה', fullName: 'שם מלא',
     uidHint: 'אותיות באנגלית, ספרות, . _ -', pwHint: 'לפחות 6 תווים',
-    noAccount: 'חדשים כאן? יצירת חשבון', haveAccount: 'כבר יש חשבון? כניסה', welcomeTag: 'תרגול קריאה לבר מצווה, בין שיעור לשיעור.',
+    noAccount: 'מלמד חדש? יצירת חשבון', haveAccount: 'כבר יש חשבון? כניסה', studentLoginHint: 'תלמידים: שם המשתמש והסיסמה מתקבלים מהמלמד.', welcomeTag: 'תרגול קריאה לבר מצווה, בין שיעור לשיעור.',
     badId: 'שם המשתמש יכול לכלול אותיות באנגלית, ספרות, ".", "_" ו־"-" (3–40 תווים).', badPw: 'הסיסמה צריכה לפחות 6 תווים.',
     needName: 'נא להזין שם מלא.', wrongLogin: 'שם משתמש או סיסמה שגויים.', taken: 'שם המשתמש הזה כבר תפוס.',
     confirmOn: 'אישור אימייל מופעל ב־Supabase. יש לכבות את “Confirm email” בהגדרות Authentication.',
     offline: 'אין חיבור לאינטרנט', offlineTx: 'התרגול שמור בענן. התחברו לאינטרנט ונסו שוב.', retry: 'ניסיון חוזר',
     logout: 'יציאה', signedInAs: 'מחובר/ת בתור {name}',
-    myProfiles: 'הפרופילים שלי', profilesIntro: 'כל פרופיל מחבר תלמיד אחד ומלמד אחד. שניהם רואים את אותם שיעורים ואותו תרגול.',
-    noProfiles: 'עדיין אין פרופילים. צרו פרופיל כדי לחבר תלמיד ומלמד.',
-    newProfile: '＋ פרופיל חדש', newProfileTitle: 'פרופיל חדש', iAm: 'אני', asTutor: 'המלמד', asStudent: 'התלמיד',
-    studentUser: 'שם המשתמש של התלמיד', tutorUser: 'שם המשתמש של המלמד', otherHint: 'צריך שקודם ייצרו חשבון.',
-    otherNotFound: 'אין משתמש בשם “{u}”. בקשו שקודם ייצרו חשבון, ואז נסו שוב.', notYourself: 'זה שם המשתמש שלך.',
-    pairExists: 'הפרופיל הזה כבר קיים.', createProfile: 'יצירת פרופיל', withX: 'עם {name}',
+    myStudents: 'התלמידים שלי', studentsIntro: 'מוסיפים כל תלמיד פעם אחת. התלמיד נכנס עם שם המשתמש והסיסמה שקבעתם לו.',
+    noStudents: 'עדיין אין תלמידים. הוסיפו את הראשון. (תלמיד? בקש מהמלמד שיוסיף אותך.)',
+    addStudent: '＋ הוספת תלמיד', addStudentTitle: 'הוספת תלמיד', studentName: 'שם התלמיד', parashahLbl: 'פרשה',
+    newUser: 'שם משתמש לתלמיד', newPass: 'סיסמה לתלמיד', loginFor: 'פרטי הכניסה של התלמיד',
+    addStudentHint: 'את שם המשתמש והסיסמה נותנים לתלמיד. אם כבר יש לו חשבון, הזינו את שם המשתמש והסיסמה שלו כדי לחבר אותו.',
+    addStudentBtn: 'הוספת התלמיד', wrongExisting: 'שם המשתמש הזה כבר קיים והסיסמה לא תואמת.', alreadyStudent: 'כבר תלמיד שלך.',
+    studentAdded: '{name} נוסף. כניסה: {u}', yourAccount: 'החשבון שלך', yourName: 'השם שלך', yourUsername: 'שם המשתמש שלך',
+    newPassword: 'סיסמה חדשה', changePw: 'שינוי סיסמה', pwChanged: 'הסיסמה שונתה', nameSaved: 'השם נשמר',
+    withX: 'עם {name}',
     shalom: 'שלום, {name}!', practiceOf: 'התרגול של {name}', daysToBM: 'ימים לבר המצווה', dayStreak: 'ימים ברצף', weekPracticed: 'מהתרגול השבוע',
     lastNotes: '📝 מהשיעור · {d}', todaysPractice: 'התרגול של היום', doneOf: '{n}/{m} בוצעו', nextLesson: 'השיעור הבא', today: 'היום', toSchedule: 'טרם נקבע',
     noLessons: 'עדיין אין שיעורים. פתחו את לשונית “שיעור” כדי לתכנן את השבוע הראשון.',
@@ -133,8 +139,8 @@ const I18N = {
     preset_full: 'כל הפרשה', preset_a: 'עלייה {n}', preset_maftir: 'מפטיר (3 הפסוקים האחרונים)', preset_custom: 'טווח אחר',
     fromVerse: 'מ־', toVerse: 'עד', versesN: '{n} פסוקים',
     alsoHaftarah: 'קורא גם את ההפטרה', language: 'שפה', textSize: 'גודל הטקסט העברי',
-    removeProfile: 'מחיקת הפרופיל', removeConfirm: 'למחוק את הפרופיל? השיעורים והיסטוריית התרגול יימחקו. ההקלטות נשארות אצל המלמד.',
-    switchProfile: 'כל הפרופילים', saved: 'נשמר',
+    removeStudent: 'הסרת התלמיד', removeConfirm: 'להסיר את התלמיד? השיעורים והיסטוריית התרגול שלו יימחקו. החשבון שלו וההקלטות שלך נשארים.',
+    allStudents: 'כל התלמידים', saved: 'נשמר',
     lessonTitle: 'שיעור · {date}', step1: 'חזרה על השבוע שעבר', step2: 'תכנון השבוע הבא',
     reviewIntro: 'עוברים יחד על כל משימה. לחיצה על משימה פותחת אותה לתרגול עכשיו.', noPrev: 'אין עדיין שיעור קודם. זה השיעור הראשון.',
     verseProgress: 'התקדמות בפסוקים', noDays: 'עוד אין ימי תרגול.', newVerses: 'פסוקים חדשים', newTaamim: 'טעמים חדשים השבוע',
@@ -458,8 +464,8 @@ function render() {
   try {
     if (S.loading) html = `<p class="loading">${t('loading')}</p>`;
     else if (!S.me) html = vLogin();
-    else if (r[0] === 'new-profile') html = vNewProfile();
-    else if (r[0] === 'profiles' || !p) html = vProfiles();
+    else if (r[0] === 'add-student') html = vAddStudent();
+    else if (r[0] === 'students' || !p) html = vStudents();
     else if (r[0] === 'task') html = vTask(r[1]);
     else if (r[0] === 'lesson') html = vLesson();
     else if (r[0] === 'history') html = vHistory();
@@ -468,7 +474,7 @@ function render() {
     else html = vHome();
   } catch (e) { console.error(e); html = `<p class="card">Oops: ${esc(e.message)}</p>`; }
   $('#app').innerHTML = html;
-  const inPair = !S.loading && S.me && p && !['profiles', 'new-profile'].includes(r[0]);
+  const inPair = !S.loading && S.me && p && !['students', 'add-student'].includes(r[0]);
   document.body.classList.toggle('has-nav', !!inPair);
   document.body.classList.toggle('wide', r[0] === 'lesson' || (!inPair && !!S.me));
   $('#bottomnav').innerHTML = !inPair ? '' : [['home', '🏠'], ['lesson', '🧑‍🏫'], ['history', '🗓️'], ['taamim', '🎵'], ['settings', '👤']]
@@ -502,6 +508,7 @@ function vLogin() {
       <p class="err" role="alert">${esc(UI.authErr)}</p>
       <button class="btn primary full" type="submit">${up ? t('signUp') : t('signIn')}</button>
       <button class="linkbtn center" type="button" data-act="auth-mode">${up ? t('haveAccount') : t('noAccount')}</button>
+      ${up ? '' : `<p class="hint center">${t('studentLoginHint')}</p>`}
     </div>
     <p class="credit">${t('credit')}</p></form>`;
 }
@@ -523,9 +530,9 @@ async function submitAuth(e) {
   UI.authErr = ''; location.hash = '#/home'; await startSession(r.data.session.user);
 }
 
-function vProfiles() {
+function vStudents() {
   if (!S.rosterFresh && S.pairs.length) { S.rosterFresh = true; loadRoster().then(render).catch(() => {}); }
-  return `<div class="t-head"><div><h1 class="page-title">${t('myProfiles')}</h1><p class="muted">${t('profilesIntro')}</p></div><a class="btn primary" href="#/new-profile">${t('newProfile')}</a></div>
+  return `<div class="t-head"><div><h1 class="page-title">${t('myStudents')}</h1><p class="muted">${t('studentsIntro')}</p></div><a class="btn primary" href="#/add-student">${t('addStudent')}</a></div>
   ${S.pairs.length ? `<div class="roster">${S.pairs.map(p => {
     const R = S.roster[p.id] || { lessons: [], logs: [] }; const L = currentLesson(R.lessons);
     const pct = weekPct(L, R.logs); const last = lastPractice(R.logs); const idle = last ? diffDays(last, TODAY) : null;
@@ -533,24 +540,29 @@ function vProfiles() {
     return `<button class="card stu" data-act="open-profile" data-id="${p.id}">
       <div class="stu-top"><div class="avatar">${esc((nameOf(p.student_id)[0] || '?').toUpperCase())}</div><div><h3>${esc(nameOf(p.student_id))}</h3>
         <div class="muted small"><span lang="he">${esc(PAR[p.parashah] ? PAR[p.parashah].he : p.parashah)}</span>${isHe() ? '' : ' · ' + esc(parName(p.parashah))}</div>
-        <div class="muted small">${t('tutorLbl')}: ${esc(nameOf(p.tutor_id))}${meTutor ? ' ✓' : ''}</div></div></div>
+        <div class="muted small" dir="ltr">${esc(user(p.student_id).username)}</div>${meTutor ? '' : `<div class="muted small">${t('tutorLbl')}: ${esc(nameOf(p.tutor_id))}</div>`}</div></div>
       <div class="meter"><div style="width:${pct}%;background:${pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--gold)' : 'var(--red)'}"></div></div>
       <div class="stu-stats"><span>${t('pctWeek', { p: `<b>${pct}</b>` })}</span><span>🔥 ${streak(R.logs)}</span>${p.bm_date ? `<span>🎂 ${diffDays(TODAY, p.bm_date)}</span>` : ''}</div>
       <div class="flags">${idle == null ? `<span class="pill">${t('neverPracticed')}</span>` : idle >= 2 ? `<span class="pill bad">${t('noPracticeN', { n: idle })}</span>` : `<span class="pill ok">${idle === 0 ? t('practicedToday') : t('practicedYesterday')}</span>`}${L && addDays(L.date, 7) <= TODAY ? `<span class="pill cur">${t('lessonDue')}</span>` : ''}</div>
     </button>`;
-  }).join('')}</div>` : `<p class="card muted">${t('noProfiles')}</p>`}`;
+  }).join('')}</div>` : `<p class="card muted">${t('noStudents')}</p>`}`;
 }
 const parashahOptions = sel => ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'].map(b => `<optgroup label="${isHe() ? BOOK_HE[b] : b}">${PARASHOT.filter(p => p.book === b).map(p => `<option value="${p.slug}" ${p.slug === sel ? 'selected' : ''}>${isHe() ? p.he : `${esc(p.en)} · ${p.he}`}</option>`).join('')}</optgroup>`).join('');
-function vNewProfile() {
-  return `<a class="back" href="#/profiles">${t('back')}</a><h1 class="page-title">${t('newProfileTitle')}</h1>
-  <div class="card form">
-    <div class="lbl">${t('iAm')}</div>
-    <div class="seg"><label><input type="radio" name="np-role" value="tutor" checked> ${t('asTutor')}</label><label><input type="radio" name="np-role" value="student"> ${t('asStudent')}</label></div>
-    <label><span id="np-user-l">${t('studentUser')}</span><input id="np-user" dir="ltr" autocapitalize="none" spellcheck="false"><span class="hint">${t('otherHint')}</span></label>
-    <label>${t('parashah')}<select id="np-par">${parashahOptions('bereshit')}</select></label>
-    <label>${t('bmDate')}<input type="date" id="np-date"></label>
-    <button class="btn primary full" data-act="np-create">${t('createProfile')}</button>
-  </div>`;
+function vAddStudent() {
+  return `<a class="back" href="#/students">${t('back')}</a><h1 class="page-title">${t('addStudentTitle')}</h1>
+  <form class="card form" id="addf" novalidate>
+    <label>${t('studentName')}<input id="as-name" autocomplete="off" dir="auto"></label>
+    <label>${t('parashahLbl')}<select id="as-par">${parashahOptions('bereshit')}</select></label>
+    <label>${t('bmDate')}<input type="date" id="as-date"></label>
+    <div class="lbl">${t('loginFor')}</div>
+    <div class="row wrap">
+      <label class="grow">${t('newUser')}<input id="as-user" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"><span class="hint">${t('uidHint')}</span></label>
+      <label class="grow">${t('newPass')}<input id="as-pass" autocomplete="new-password" dir="ltr"><span class="hint">${t('pwHint')}</span></label>
+    </div>
+    <p class="hint">${t('addStudentHint')}</p>
+    <p class="err" role="alert"></p>
+    <button class="btn primary full" type="submit">${t('addStudentBtn')}</button>
+  </form>`;
 }
 
 // ───────────────────────── home
@@ -887,8 +899,13 @@ function vSettings() {
     <label>${t('textSize')}<input type="range" min="22" max="60" value="${lsGet('bmFont', 34)}" data-bind="font"></label>
     <div class="hebrew sample" dir="rtl" lang="he" style="font-size:${lsGet('bmFont', 34)}px">${esc(readingVerses()[0] ? readingVerses()[0].words.map(w => w.raw).join(' ') : '')}</div>
   </div>
-  <div class="row wrap">${S.pairs.length > 1 ? `<a class="btn ghost" href="#/profiles">${t('switchProfile')}</a>` : ''}<a class="btn ghost" href="#/new-profile">${t('newProfile')}</a>
-    <button class="btn ghost" data-act="logout">${t('logout')} (${esc(S.me.username)})</button><button class="btn ghost danger" data-act="del-pair">${t('removeProfile')}</button></div>
+  <div class="card form"><h2>${t('yourAccount')}</h2>
+    <label>${t('yourName')}<input data-bind="me.full_name" value="${esc(S.me.full_name || '')}" dir="auto"></label>
+    <div class="lbl">${t('yourUsername')}: <code>${esc(S.me.username)}</code></div>
+    <div class="row wrap"><label class="grow">${t('newPassword')}<input type="password" id="new-pw" autocomplete="new-password" dir="ltr"></label><button class="btn small" data-act="change-pw">${t('changePw')}</button></div>
+  </div>
+  <div class="row wrap">${S.pair.tutor_id === S.me.id ? `<a class="btn ghost" href="#/students">${t('allStudents')}</a><a class="btn ghost" href="#/add-student">${t('addStudent')}</a>` : ''}
+    <button class="btn ghost" data-act="logout">${t('logout')}</button>${S.pair.tutor_id === S.me.id ? `<button class="btn ghost danger" data-act="del-pair">${t('removeStudent')}</button>` : ''}</div>
   <p class="credit">${t('credit')}</p>`;
 }
 
@@ -899,26 +916,17 @@ const ACT = {
   async logout() { stopEverything(); if (S.channel) sb.removeChannel(S.channel); await sb.auth.signOut(); lsSet('bmPair', null); location.hash = '#/home'; location.reload(); },
   lang() { LANG = isHe() ? 'en' : 'he'; lsSet('bmLang', LANG); render(); },
   async 'open-profile'(el) { S.loading = true; render(); try { await openPair(el.dataset.id, false); } catch (e) { fail(e); } S.loading = false; location.hash = '#/home'; render(); },
-  async 'np-create'(el) {
-    const role = document.querySelector('input[name=np-role]:checked').value;
-    const un = $('#np-user').value.trim().toLowerCase(); if (!un) return toast(t('badId'));
-    if (un === S.me.username) return toast(t('notYourself'));
-    el.disabled = true;
-    try {
-      const found = (await q(sb.rpc('bm_find_user', { p_username: un })))[0];
-      if (!found) { el.disabled = false; return toast(t('otherNotFound', { u: esc(un) })); }
-      S.users[found.id] = found;
-      const row = { student_id: role === 'tutor' ? found.id : S.me.id, tutor_id: role === 'tutor' ? S.me.id : found.id, parashah: $('#np-par').value, bm_date: $('#np-date').value || null };
-      const p = (await q(sb.from('bm_pairs').insert(row).select()))[0];
-      S.pairs.push(p); await openPair(p.id, false); location.hash = '#/lesson'; render();
-    } catch (e) { el.disabled = false; toast(/duplicate|unique/i.test(e.message) ? t('pairExists') : t('saveFail', { e: esc(e.message) })); }
+  async 'change-pw'() {
+    const pw = $('#new-pw').value; if (pw.length < 6) return toast(t('badPw'));
+    const { error } = await sb.auth.updateUser({ password: pw }); if (error) return fail(error);
+    $('#new-pw').value = ''; toast(t('pwChanged'));
   },
   async 'del-pair'() {
     if (!confirm(t('removeConfirm'))) return;
     try { await q(sb.from('bm_pairs').delete().eq('id', S.pair.id)); } catch (e) { return fail(e); }
     S.pairs = S.pairs.filter(p => p.id !== S.pair.id); S.pair = null; lsSet('bmPair', null);
     if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
-    await loadRoster(); location.hash = '#/profiles'; render();
+    await loadRoster(); location.hash = '#/students'; render();
   },
   fs(el) { const v = Math.max(20, Math.min(64, lsGet('bmFont', 34) + +el.dataset.d)); lsSet('bmFont', v); const tp = $('#tp'); if (tp) tp.style.setProperty('--fs', v + 'px'); },
   install() { if (deferredInstall) { const pr = deferredInstall; deferredInstall = null; pr.prompt(); installRefresh(); } else showInstall(); },
@@ -1061,14 +1069,48 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.dataset.act === 'peek') return;
   const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); fn(el, e); }
 });
-document.addEventListener('submit', e => { if (e.target.id === 'authf') submitAuth(e); });
+document.addEventListener('submit', e => { if (e.target.id === 'authf') submitAuth(e); if (e.target.id === 'addf') addStudent(e); });
+
+// The tutor creates (or links) the student's login and the pairing in one step.
+// A second client that stores no session signs in as the student, so the tutor stays logged in.
+async function addStudent(e) {
+  e.preventDefault();
+  const name = $('#as-name').value.trim(), un = $('#as-user').value.trim().toLowerCase(), pw = $('#as-pass').value;
+  const err = m => { const el = $('#addf .err'); if (el) el.textContent = m; };
+  if (!name) return err(t('needName'));
+  if (!/^[a-z0-9._-]{3,40}$/.test(un)) return err(t('badId'));
+  if (pw.length < 6) return err(t('badPw'));
+  const btn = $('#addf button[type=submit]'); btn.disabled = true; err('');
+  try {
+    const aux = window.supabase.createClient(CONFIG.SB_URL, CONFIG.SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'bm-aux' } });
+    let r = await aux.auth.signUp({ email: idToEmail(un), password: pw, options: { data: { username: un, full_name: name } } });
+    if (r.error && /already|registered|exists/i.test(r.error.message || '')) {
+      r = await aux.auth.signInWithPassword({ email: idToEmail(un), password: pw });
+      if (r.error) throw new Error(t('wrongExisting'));
+    } else if (r.error) throw r.error;
+    if (!r.data.session) throw new Error(t('confirmOn'));
+    const sid = r.data.user.id;
+    if (sid === S.me.id) throw new Error(t('badId'));
+    const existing = (await q(aux.from('bm_users').select('*').eq('id', sid)))[0];
+    if (!existing) await q(aux.from('bm_users').insert({ id: sid, username: un, full_name: name }));
+    else if (!existing.full_name) await q(aux.from('bm_users').update({ full_name: name }).eq('id', sid));
+    await aux.auth.signOut({ scope: 'local' });
+    S.users[sid] = { id: sid, username: un, full_name: (existing && existing.full_name) || name };
+    let pair = S.pairs.find(x => x.student_id === sid && x.tutor_id === S.me.id);
+    if (pair) toast(t('alreadyStudent'));
+    else {
+      pair = (await q(sb.from('bm_pairs').insert({ student_id: sid, tutor_id: S.me.id, parashah: $('#as-par').value, bm_date: $('#as-date').value || null }).select()))[0];
+      S.pairs.push(pair); toast(t('studentAdded', { name: esc(name), u: esc(un) }));
+    }
+    await openPair(pair.id, false); location.hash = '#/lesson'; render();
+  } catch (ex) { btn.disabled = false; err(ex.message || String(ex)); }
+}
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-act="peek"]')) { const tp = $('#tp'); tp && tp.classList.add('peek'); } });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { const tp = $('#tp'); if (tp) tp.classList.remove('peek'); }));
 document.addEventListener('contextmenu', e => { if (e.target.closest('[data-act="peek"]')) e.preventDefault(); });
 
 async function onChange(e) {
   const el = e.target;
-  if (el.name === 'np-role') { $('#np-user-l').textContent = t(el.value === 'tutor' ? 'studentUser' : 'tutorUser'); return; }
   if (el.dataset.upload) {
     const f = el.files && el.files[0]; el.value = ''; if (!f) return;
     if (!/^audio\//.test(f.type)) return toast(t('notAudio'));
@@ -1083,6 +1125,11 @@ async function onChange(e) {
   if (b === 'lang') { LANG = val; lsSet('bmLang', LANG); render(); return; }
   if (b === 'font') { lsSet('bmFont', +val); return; }
   if (b === 'tempo') return;
+  if (b === 'me.full_name') {
+    const v = val.trim(); if (!v) return;
+    try { await q(sb.from('bm_users').update({ full_name: v }).eq('id', S.me.id)); S.me.full_name = v; S.users[S.me.id] = S.me; toast(t('nameSaved')); render(); } catch (err) { fail(err); }
+    return;
+  }
   const [scope, field] = b.split('.');
   if (scope === 'p') {
     if (field === 'parashah') { S.text = await loadText(val); localStorage.removeItem(draftKey()); UI.customReading = false; await updatePair({ parashah: val, reading_from: null, reading_to: null }); }

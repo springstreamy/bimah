@@ -311,3 +311,5 @@ audio { width: 100%; margin: 8px 0 0; height: 36px; }
 .sheet.open { display: flex; }
 .sheet-box { max-width: 460px; width: 100%; margin: 0; }
 .sheet-box ol { padding-inline-start: 20px; line-height: 1.7; }
+
+.hint.center { display: block; text-align: center; margin: 10px 0 0; }
