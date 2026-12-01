@@ -35,6 +35,15 @@ const I18N = {
     confirmOn: 'Email confirmation is switched on in Supabase. Turn off “Confirm email” in Authentication settings.',
     offline: 'No internet connection', offlineTx: 'Your practice is saved in the cloud. Connect to the internet and try again.', retry: 'Try again',
     logout: 'Log out', yourAccount: 'Password', newPassword: 'New password', changePw: 'Change password', pwChanged: 'Password changed',
+    notRecorded: 'Not recorded yet', versesNotRecorded: 'These verses aren’t recorded yet. Record them in the Lesson tab.',
+    taamNotRecorded: 'Not recorded yet. Record it in the Lesson or Ta’amim tab.', playAll: '▶ Play all', recordedN: '{n}/{m} recorded',
+    phrases: 'Phrases', phrasesIntro: 'Record ta’amim the way they are sung together, e.g. מרכא טפחא מנח אתנחתא.', phrasesInTask: 'Phrases with these ta’amim',
+    newPhrase: '＋ New phrase', presets: 'Common phrases (tap to add)', customPhrase: 'Or build your own: tap the ta’amim in order', savePhrase: 'Save phrase',
+    clear: 'Clear', cancel: 'Cancel', phraseExists: 'That phrase already exists.', needTwo: 'Pick at least 2 ta’amim.', deletePhrase: 'Delete phrase',
+    confirmDeletePhrase: 'Delete this phrase and its recording?', singles: 'Single ta’amim', phraseAdded: 'Phrase added',
+    quizNeedRec: 'Record at least 2 of these ta’amim (Ta’amim tab) to use the quiz.',
+    recTooShort: 'Nothing was recorded (too short or silent). Check that the browser may use the microphone, then try again.',
+    recStarting: 'Starting…', recDelete: 'Delete this recording?',
     shalomAnon: 'Shalom!', nameFixed: '(this is also the login name)',
     shalom: 'Shalom, {name}!', daysToBM: 'days to the bar mitzvah', dayStreak: 'day streak', weekPracticed: 'of this week’s practice',
     lastNotes: '📝 From the lesson · {d}', todaysPractice: 'Today’s practice', doneOf: '{n}/{m} done', nextLesson: 'Next lesson', today: 'Today', toSchedule: 'to be scheduled',
@@ -45,7 +54,7 @@ const I18N = {
     roundsToday: '{n}/{target} rounds today', didRound: 'I did a round', clearToday: 'Clear today', markDone: '✓ Mark as done', undo: 'Undo',
     notYet: 'Not done yet', done: 'Done ✓', plusRound: '✅ +1 round', minusRound: '−1 round', cleared: 'Today’s rounds cleared',
     all: 'All', play: '▶ Play', stop: '■ Stop', singAlong: '🎤 Sing along', hearRec: '▶ Hear the recording', peek: '👁 Hold to peek',
-    tutorVoice: '🎙 Tutor’s recording', synthVoice: '🎹 Practice melody (no recording yet)', partVoice: '🎙 Partly recorded',
+    tutorVoice: '🎙 Recorded', synthVoice: 'Not recorded yet', partVoice: '🎙 Partly recorded',
     gotStage: '✓ I’ve got this stage', gotStageNext: '✓ I’ve got this stage → next', stageMastered: 'Stage mastered ✓', scrollMastered: '🏆 Reads this from the scroll!',
     masterFirst: '🔒 Master the current stage first', unlocked: '🔓 Unlocked: {s}', amazing: '🏆 Amazing, reads it from the scroll!',
     niceListen: '🎧 Nice listening! +1 round', niceSing: '🎤 Great singing! +1 round',
@@ -58,7 +67,7 @@ const I18N = {
     customDefault: 'No extra instructions.', tutorAudio: 'Recording from the lesson',
     nav_home: 'Home', nav_lesson: 'Lesson', nav_history: 'History', nav_taamim: 'Ta’amim', nav_profile: 'Profile',
     historyTitle: 'Lessons', lessonN: 'Lesson {n}', current: 'current', practiced: '{p}% practiced', roundsN: '{n} rounds',
-    taamimTitle: 'Ta’amim', libIntro: 'Tap ▶ to hear any ta’am. Counts are for your reading.', thisWeek: 'This week', learned: 'Learned', comingUp: 'Coming up',
+    taamimTitle: 'Ta’amim', libIntro: 'Record each ta’am and phrase once; you’ll hear them in every task. Counts are for your reading.', thisWeek: 'This week', learned: 'Learned', comingUp: 'Coming up',
     settings: 'Profile', studentLbl: 'Student', tutorLbl: 'Tutor', parashah: 'Parashah', bmDate: 'Bar mitzvah date', reading: 'Reading',
     preset_full: 'Whole parashah', preset_a: 'Aliyah {n}', preset_maftir: 'Maftir (last 3 verses)', preset_custom: 'Custom range',
     fromVerse: 'From', toVerse: 'To', versesN: '{n} verses',
@@ -71,7 +80,7 @@ const I18N = {
     suggestTaam: '✨ New in {ref}: {list}', notes: 'Lesson notes (shown on the home screen)', notesPh: 'What we did, what to focus on…',
     tasksWeek: 'Tasks & recordings for the week', buildWeek: '✨ Build the standard week', addCustom: '＋ Custom task',
     buildHint: '“Build the standard week” creates: learn the ta’amim → hunt them in the text → learn the new verses → review earlier verses from the scroll. Then record or upload a track for each one. For the Haftarah or blessings, add a custom task and attach your recording.',
-    perDay: '/day', recYours: '🎙 Recorded', recSynth: '🎹 No recording', record: '⏺ Record', upload: '⬆ Upload', uploading: 'Uploading…',
+    perDay: '/day', recYours: '🎙 Recorded', recSynth: 'Not recorded', record: '⏺ Record', upload: '⬆ Upload', uploading: 'Uploading…',
     saveWeek: 'Save & start the new week', updateWeek: 'Save changes', needTask: 'Add at least one task', savedWeek: '📨 New week saved',
     editingToday: 'Today’s plan is already saved. You’re editing it.', stopOther: 'Stop the other recording first', recSaved: '🎙 Saved',
     micErr: '🎙 Microphone not available: {e}', noTrack: 'No recording yet', notAudio: 'Please choose an audio file.', tooBig: 'That file is over 20 MB.',
@@ -95,6 +104,15 @@ const I18N = {
     confirmOn: 'אישור אימייל מופעל ב־Supabase. יש לכבות את “Confirm email” בהגדרות Authentication.',
     offline: 'אין חיבור לאינטרנט', offlineTx: 'התרגול שמור בענן. התחברו לאינטרנט ונסו שוב.', retry: 'ניסיון חוזר',
     logout: 'יציאה', yourAccount: 'סיסמה', newPassword: 'סיסמה חדשה', changePw: 'שינוי סיסמה', pwChanged: 'הסיסמה שונתה',
+    notRecorded: 'עוד לא הוקלט', versesNotRecorded: 'הפסוקים האלה עוד לא הוקלטו. מקליטים אותם בלשונית “שיעור”.',
+    taamNotRecorded: 'עוד לא הוקלט. מקליטים בלשונית “שיעור” או “טעמים”.', playAll: '▶ ניגון הכול', recordedN: '{n}/{m} הוקלטו',
+    phrases: 'צירופים', phrasesIntro: 'מקליטים טעמים כמו שהם מושרים יחד, למשל מרכא טפחא מנח אתנחתא.', phrasesInTask: 'צירופים עם הטעמים האלה',
+    newPhrase: '＋ צירוף חדש', presets: 'צירופים נפוצים (לחיצה מוסיפה)', customPhrase: 'או בונים לבד: לוחצים על הטעמים לפי הסדר', savePhrase: 'שמירת הצירוף',
+    clear: 'ניקוי', cancel: 'ביטול', phraseExists: 'הצירוף הזה כבר קיים.', needTwo: 'צריך לבחור לפחות 2 טעמים.', deletePhrase: 'מחיקת הצירוף',
+    confirmDeletePhrase: 'למחוק את הצירוף ואת ההקלטה שלו?', singles: 'טעמים בודדים', phraseAdded: 'הצירוף נוסף',
+    quizNeedRec: 'כדי להשתמש בחידון צריך להקליט לפחות 2 מהטעמים האלה (לשונית “טעמים”).',
+    recTooShort: 'לא הוקלט כלום (קצר מדי או שקט). בדקו שהדפדפן רשאי להשתמש במיקרופון ונסו שוב.',
+    recStarting: 'מתחיל…', recDelete: 'למחוק את ההקלטה?',
     shalomAnon: 'שלום!', nameFixed: '(זה גם השם לכניסה)',
     shalom: 'שלום, {name}!', daysToBM: 'ימים לבר המצווה', dayStreak: 'ימים ברצף', weekPracticed: 'מהתרגול השבוע',
     lastNotes: '📝 מהשיעור · {d}', todaysPractice: 'התרגול של היום', doneOf: '{n}/{m} בוצעו', nextLesson: 'השיעור הבא', today: 'היום', toSchedule: 'טרם נקבע',
@@ -105,7 +123,7 @@ const I18N = {
     roundsToday: '{n}/{target} סבבים היום', didRound: 'עשיתי סבב', clearToday: 'איפוס היום', markDone: '✓ סמן כבוצע', undo: 'ביטול',
     notYet: 'טרם בוצע', done: 'בוצע ✓', plusRound: '✅ ‎+1 סבב', minusRound: '‎−1 סבב', cleared: 'הסבבים של היום אופסו',
     all: 'הכול', play: '▶ ניגון', stop: '■ עצירה', singAlong: '🎤 שירה יחד', hearRec: '▶ הקשבה להקלטה', peek: '👁 החזק להצצה',
-    tutorVoice: '🎙 הקלטה של המלמד', synthVoice: '🎹 מנגינת תרגול (עוד אין הקלטה)', partVoice: '🎙 הוקלט חלקית',
+    tutorVoice: '🎙 הוקלט', synthVoice: 'עוד לא הוקלט', partVoice: '🎙 הוקלט חלקית',
     gotStage: '✓ השלב הזה אצלי', gotStageNext: '✓ השלב הזה אצלי ← הבא', stageMastered: 'השלב הושלם ✓', scrollMastered: '🏆 קורא את זה מתוך הספר!',
     masterFirst: '🔒 קודם צריך להשלים את השלב הנוכחי', unlocked: '🔓 נפתח: {s}', amazing: '🏆 מדהים, קורא מתוך הספר!',
     niceListen: '🎧 הקשבה יפה! ‎+1 סבב', niceSing: '🎤 שירה נהדרת! ‎+1 סבב',
@@ -118,7 +136,7 @@ const I18N = {
     customDefault: 'אין הנחיות נוספות.', tutorAudio: 'הקלטה מהשיעור',
     nav_home: 'בית', nav_lesson: 'שיעור', nav_history: 'היסטוריה', nav_taamim: 'טעמים', nav_profile: 'פרופיל',
     historyTitle: 'שיעורים', lessonN: 'שיעור {n}', current: 'נוכחי', practiced: '{p}% תרגול', roundsN: '{n} סבבים',
-    taamimTitle: 'טעמים', libIntro: 'לחצו ▶ כדי לשמוע כל טעם. המספרים הם לפי הקריאה שלך.', thisWeek: 'השבוע', learned: 'נלמד', comingUp: 'בהמשך',
+    taamimTitle: 'טעמים', libIntro: 'מקליטים כל טעם וצירוף פעם אחת, והם מושמעים בכל המשימות. המספרים הם לפי הקריאה שלך.', thisWeek: 'השבוע', learned: 'נלמד', comingUp: 'בהמשך',
     settings: 'פרופיל', studentLbl: 'תלמיד', tutorLbl: 'מלמד', parashah: 'פרשה', bmDate: 'תאריך בר המצווה', reading: 'מה קורא',
     preset_full: 'כל הפרשה', preset_a: 'עלייה {n}', preset_maftir: 'מפטיר (3 הפסוקים האחרונים)', preset_custom: 'טווח אחר',
     fromVerse: 'מ־', toVerse: 'עד', versesN: '{n} פסוקים',
@@ -131,7 +149,7 @@ const I18N = {
     suggestTaam: '✨ חדשים ב־{ref}: {list}', notes: 'הערות לשיעור (מוצגות במסך הבית)', notesPh: 'מה עשינו, על מה להתמקד…',
     tasksWeek: 'משימות והקלטות לשבוע', buildWeek: '✨ בניית שבוע סטנדרטי', addCustom: '＋ משימה חופשית',
     buildHint: '“בניית שבוע סטנדרטי” יוצרת: לימוד הטעמים ← ציד הטעמים בטקסט ← לימוד הפסוקים החדשים ← חזרה על פסוקים קודמים מתוך הספר. אחר כך מקליטים או מעלים הקלטה לכל אחד. להפטרה או לברכות: מוסיפים משימה חופשית ומצרפים הקלטה.',
-    perDay: '/ליום', recYours: '🎙 הוקלט', recSynth: '🎹 אין הקלטה', record: '⏺ הקלטה', upload: '⬆ העלאה', uploading: 'מעלה…',
+    perDay: '/ליום', recYours: '🎙 הוקלט', recSynth: 'לא הוקלט', record: '⏺ הקלטה', upload: '⬆ העלאה', uploading: 'מעלה…',
     saveWeek: 'שמירה והתחלת השבוע החדש', updateWeek: 'שמירת שינויים', needTask: 'צריך להוסיף לפחות משימה אחת', savedWeek: '📨 השבוע החדש נשמר',
     editingToday: 'התוכנית של היום כבר נשמרה. אתם עורכים אותה.', stopOther: 'קודם צריך לעצור את ההקלטה האחרת', recSaved: '🎙 נשמר',
     micErr: '🎙 המיקרופון לא זמין: {e}', noTrack: 'עוד אין הקלטה', notAudio: 'יש לבחור קובץ שמע.', tooBig: 'הקובץ גדול מ־20MB.',
@@ -221,7 +239,7 @@ const countIn = id => readingVerses().reduce((a, v) => a + v.words.filter(w => w
 // ───────────────────────── Supabase
 let sb = null;
 const S = { user: null, book: null, lessons: [], logs: [], taskState: {}, tracks: {}, text: null, loading: true, channel: null };
-const UI = { customReading: false, verse: {}, hunt: {}, quiz: {}, playing: false, recTimer: null, recKey: null, uploading: null, lastRoute: '', authMode: 'in', authErr: '' };
+const UI = { phraseDraft: null, customReading: false, verse: {}, hunt: {}, quiz: {}, playing: false, recTimer: null, recKey: null, uploading: null, lastRoute: '', authMode: 'in', authErr: '' };
 const fail = e => toast(t('saveFail', { e: esc(e.message || e) }));
 async function q(promise) { const { data, error } = await promise; if (error) throw error; return data; }
 
@@ -348,8 +366,21 @@ function taskTitle(x) {
 }
 const ICON = { taam: '🎵', hunt: '🔍', verses: '📖', custom: '✅' };
 
+// Phrases: ta'amim recorded the way they are sung together. Stored on the notebook (bm_books.taam_groups).
+const PRESET_PHRASES = [
+  ['mercha', 'tipcha', 'munach', 'etnachta'], ['mercha', 'tipcha', 'mercha', 'sofpasuk'],
+  ['qadma', 'mahpach', 'pashta', 'zakefkatan'], ['mercha', 'tevir'], ['darga', 'tevir'],
+  ['munach', 'revia'], ['munach', 'zarqa', 'munach', 'segol'], ['qadma', 'geresh'],
+];
+const phrases = () => (S.book && S.book.taam_groups) || [];
+const samePhrase = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const phraseHe = ids => ids.map(id => TAAM[id].he).join(' ');
+const phraseGlyphs = ids => ids.map(glyph).join(' ');
+const phrasesFor = ids => phrases().filter(g => g.taamim.some(id => ids.includes(id)));
+async function savePhrases(list) { await updateBook({ taam_groups: list }); }
+
 // ───────────────────────── tracks (recordings)
-const trackKey = (kind, id) => kind === 'taam' ? `taam:${id}` : kind === 'verse' ? `verse:${S.text.book} ${id}` : `task:${id}`;
+const trackKey = (kind, id) => kind === 'taam' ? `taam:${id}` : kind === 'group' ? `group:${id}` : kind === 'verse' ? `verse:${S.text.book} ${id}` : `task:${id}`;
 const URLS = {}; // storage path -> object URL
 async function trackUrl(key) {
   const row = S.tracks[key]; if (!row) return null;
@@ -360,7 +391,7 @@ async function trackUrl(key) {
 }
 async function prefetchTracks() { // so home practice works offline after the first load
   const L = currentLesson(); if (!L) return;
-  const keys = (L.tasks || []).flatMap(x => x.type === 'taam' ? x.taamim.map(id => trackKey('taam', id))
+  const keys = (L.tasks || []).flatMap(x => x.type === 'taam' ? [...x.taamim.map(id => trackKey('taam', id)), ...phrasesFor(x.taamim).map(g => trackKey('group', g.id))]
     : x.type === 'verses' ? slice(S.text, x.verses).map(v => trackKey('verse', v.key)) : x.type === 'custom' ? [trackKey('task', x.id)] : []);
   for (const k of keys) { if (S.tracks[k]) { try { await trackUrl(k); } catch (e) { /* offline */ } } }
 }
@@ -379,10 +410,38 @@ async function deleteTrack(key) {
   await q(sb.from('bm_tracks').delete().eq('user_id', S.user.id).eq('key', key));
   delete S.tracks[key]; sb.storage.from(CONFIG.BUCKET).remove([row.path]);
 }
-async function playKey(key, fallback) {
-  try { const u = await trackUrl(key); if (u) return Synth.playUrl(u); } catch (e) { /* offline and not cached: use the melody */ }
-  return fallback ? fallback() : (toast(t('noTrack')), false);
+async function playKey(key) {
+  try { const u = await trackUrl(key); if (u) return Player.playUrl(u); } catch (e) { /* offline and not cached */ }
+  toast(t('noTrack')); return false;
 }
+
+// ───────────────────────── play bars: native <audio> controls, filled in after each render
+function playBar(key, label = '', attrs = '') {
+  if (!S.tracks[key]) return `<div class="pbar empty">${label ? `<span class="pl">${label}</span>` : ''}<span class="muted small">${t('notRecorded')}</span></div>`;
+  return `<div class="pbar">${label ? `<span class="pl">${label}</span>` : ''}<audio controls preload="metadata" data-track="${esc(key)}" ${attrs}></audio></div>`;
+}
+async function hydrateAudio() {
+  for (const a of document.querySelectorAll('audio[data-track]')) {
+    if (a.getAttribute('src')) continue;
+    try { const u = await trackUrl(a.dataset.track); if (u && a.isConnected) { a.src = u; if (a.dataset.rate) a.playbackRate = +a.dataset.rate; } }
+    catch (e) { if (a.isConnected) a.outerHTML = `<span class="muted small">${t('syncFail', { e: '' })}</span>`; }
+  }
+}
+// one bar at a time; keep the tempo; light up the verse being heard; count a round when a passage is heard to the end
+document.addEventListener('play', e => {
+  const a = e.target; if (!(a instanceof HTMLMediaElement) || !a.dataset.track) return;
+  document.querySelectorAll('audio').forEach(o => { if (o !== a && !o.paused) o.pause(); });
+  if (a.dataset.rate) a.playbackRate = +a.dataset.rate;
+  if (a.dataset.verse) { const v = document.getElementById('v-' + a.dataset.verse); if (v) v.classList.add('active'); }
+}, true);
+['pause', 'ended'].forEach(ev => document.addEventListener(ev, e => {
+  const a = e.target; if (!(a instanceof HTMLMediaElement) || !a.dataset.verse) return;
+  const v = document.getElementById('v-' + a.dataset.verse); if (v) v.classList.remove('active');
+}, true));
+document.addEventListener('ended', e => {
+  const a = e.target; if (!(a instanceof HTMLMediaElement) || !a.dataset.repTask) return;
+  addRep(a.dataset.repTask, a.dataset.repStage || 'listen'); toast(t('plusRound')); softRender();
+}, true);
 
 // ───────────────────────── writes
 async function addRep(tid, stage) {
@@ -428,6 +487,7 @@ function render() {
     else html = vHome();
   } catch (e) { console.error(e); html = `<p class="card">Oops: ${esc(e.message)}</p>`; }
   $('#app').innerHTML = html;
+  hydrateAudio();
   const inBook = !S.loading && !!S.book;
   document.body.classList.toggle('has-nav', inBook);
   document.body.classList.toggle('wide', r[0] === 'lesson');
@@ -446,7 +506,7 @@ function renderTop() {
     </div>`;
   installRefresh();
 }
-function stopEverything() { Synth.stop(); UI.playing = false; clearInterval(UI.recTimer); if (Rec.active()) Rec.stop(); UI.recKey = null; }
+function stopEverything() { Player.stop(); UI.playing = false; clearInterval(UI.recTimer); if (Rec.active()) Rec.stop(); UI.recKey = null; }
 
 // ───────────────────────── login: one name, one password
 function vLogin() {
@@ -565,11 +625,9 @@ function vVerses(x) {
   const curIdx = STAGES.findIndex(s => s.id === st.stage);
   const vs = taskVerses(x); const sel = selVerses(x);
   const rec = sel.filter(v => S.tracks[trackKey('verse', v.key)]).length;
-  let controls = '';
-  if (ui.stage === 'listen') controls = `<button class="btn primary" data-act="v-play" data-task="${x.id}">${t('play')}</button>`;
-  if (ui.stage === 'along') controls = `<button class="btn primary" data-act="v-play" data-task="${x.id}">${t('singAlong')}</button>`;
-  if (ui.stage === 'solo') controls = `<button class="btn" data-act="v-play" data-task="${x.id}">${t('hearRec')}</button>`;
-  if (ui.stage === 'scroll') controls = `<button class="btn primary" data-act="peek">${t('peek')}</button><button class="btn" data-act="v-play" data-task="${x.id}">${t('hearRec')}</button>`;
+  const counts = ui.stage === 'listen' || ui.stage === 'along';
+  const bars = sel.map((v, i) => playBar(trackKey('verse', v.key), sel.length > 1 ? verseLabel(v) : '',
+    `data-verse="${v.i}" data-rate="${ui.tempo}"${counts && i === sel.length - 1 ? ` data-rep-task="${x.id}" data-rep-stage="${ui.stage}"` : ''}`)).join('');
   const isLast = ui.stage === 'scroll'; const mastered = st.mastered.includes(ui.stage);
   return `
   <div class="stages">${STAGES.map((s, i) => `<button class="stage ${s.id === ui.stage ? 'active' : ''} ${st.mastered.includes(s.id) ? 'mastered' : ''} ${i > curIdx ? 'locked' : ''}" data-act="stage" data-task="${x.id}" data-stage="${s.id}"><span class="si">${st.mastered.includes(s.id) ? '✓' : i > curIdx ? '🔒' : s.icon}</span>${sLabel(s)}</button>`).join('')}</div>
@@ -577,49 +635,57 @@ function vVerses(x) {
   ${vs.length > 1 ? `<div class="vsel"><button class="${ui.sel === 'all' ? 'on' : ''}" data-act="v-sel" data-task="${x.id}" data-v="all">${t('all')}</button>${vs.map(v => `<button class="${ui.sel === v.key ? 'on' : ''}" data-act="v-sel" data-task="${x.id}" data-v="${v.key}">${verseLabel(v)}</button>`).join('')}</div>` : ''}
   ${textPanel(sel, { tikkun: ui.stage === 'scroll' })}
   <div class="player">
-    <div class="pbtns">${controls}</div>
-    <div class="prow"><label class="tempo" dir="ltr">🐢 <input type="range" min="0.6" max="1.3" step="0.05" value="${ui.tempo}" data-bind="tempo" data-task="${x.id}"> 🐇</label>
-    <span class="src">${rec === sel.length && rec ? t('tutorVoice') : rec ? t('partVoice') : t('synthVoice')}</span></div>
+    ${rec ? `<div class="pbars">${bars}</div>` : `<p class="muted small">${t('versesNotRecorded')}</p>`}
+    <div class="prow">
+      ${ui.stage === 'scroll' ? `<button class="btn primary" data-act="peek">${t('peek')}</button>` : ''}
+      ${rec > 1 ? `<button class="btn" data-act="v-play" data-task="${x.id}">${t('playAll')}</button>` : ''}
+      <label class="tempo" dir="ltr">🐢 <input type="range" min="0.6" max="1.3" step="0.05" value="${ui.tempo}" data-bind="tempo" data-task="${x.id}"> 🐇</label>
+      ${sel.length > 1 ? `<span class="src">${t('recordedN', { n: rec, m: sel.length })}</span>` : ''}
+    </div>
   </div>
   <div class="master-row">${mastered && isLast ? `<span class="pill ok big">${t('scrollMastered')}</span>`
     : mastered ? `<span class="muted small">${t('stageMastered')}</span>`
     : `<button class="btn success" data-act="master" data-task="${x.id}">${isLast ? t('gotStage') : t('gotStageNext')}</button>`}</div>`;
 }
-function hl(id) { document.querySelectorAll('.w.hl').forEach(e => e.classList.remove('hl')); const e = id && document.getElementById(id); if (e) { e.classList.add('hl'); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
-async function playVerseSeq(x) {
+async function playVerseSeq(x) { // plays the recorded verses one after another, lighting up each
   const ui = vUI(x);
   for (const v of selVerses(x)) {
-    const ve = () => document.getElementById('v-' + v.i);
-    ve() && ve().classList.add('active');
-    let ok;
     let url = null; try { url = await trackUrl(trackKey('verse', v.key)); } catch (e) { url = null; }
-    if (url) ok = await Synth.playUrl(url, ui.tempo);
-    else ok = await Synth.playWords(v.words.map((w, wi) => ({ ...w, el: `w-${v.i}-${wi}` })), ui.tempo, hl);
-    ve() && ve().classList.remove('active');
-    if (!ok || !UI.playing) { hl(''); return false; }
+    if (!url) continue;
+    const ve = () => document.getElementById('v-' + v.i);
+    const ok = await Player.playUrl(url, ui.tempo, () => { const e = ve(); if (e) { e.classList.add('active'); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
+    if (ve()) ve().classList.remove('active');
+    if (!ok || !UI.playing) return false;
   }
-  hl(''); return true;
+  return true;
 }
 
 // ── ta'am task
 function vTaamTask(x) {
-  const qz = UI.quiz[x.id];
+  const qz = UI.quiz[x.id]; const ph = phrasesFor(x.taamim);
   return `
   <div class="taam-grid">${x.taamim.map(id => { const tm = TAAM[id]; return `
     <div class="taam-card" style="--c:${tm.color}">
       <div class="tglyph" lang="he">${glyph(id)}</div>
       <div class="tnames"><b lang="he">${tm.he}</b>${isHe() ? '' : `<span>${esc(tm.en)}</span>`}<em>${tm.kind === 'disj' ? t('stopKind') : t('connKind')} · ${t('inText', { n: countIn(id) })}</em></div>
-      <div class="tbtns"><button class="btn small" data-act="taam-play" data-id="${id}">${t('listen')}</button><button class="btn small ghost" data-act="taam-along" data-id="${id}">${t('singAlong')}</button></div>
-      <div class="src small">${S.tracks[trackKey('taam', id)] ? t('tutorVoice') : t('synthVoice')}</div>
+      ${playBar(trackKey('taam', id))}
     </div>`; }).join('')}</div>
+  ${ph.length ? `<div class="card"><h3>${t('phrasesInTask')}</h3>${ph.map(g => `<div class="phrase"><div class="ph-text"><b lang="he" class="ph-glyphs">${phraseGlyphs(g.taamim)}</b><span lang="he" dir="rtl">${phraseHe(g.taamim)}</span></div>${playBar(trackKey('group', g.id))}</div>`).join('')}</div>` : ''}
   <div class="card quiz">
     <h3>${t('earQuiz')}</h3>
-    ${!qz ? `<p class="muted">${t('quizIntro')}</p><button class="btn primary" data-act="quiz-start" data-task="${x.id}">${t('startQuiz')}</button>`
+    ${!qz ? (quizPool(x).length < 2 ? `<p class="muted">${t('quizNeedRec')}</p>` : `<p class="muted">${t('quizIntro')}</p><button class="btn primary" data-act="quiz-start" data-task="${x.id}">${t('startQuiz')}</button>`)
       : qz.i >= qz.qs.length ? `<p class="quiz-score">${t('youGot', { s: qz.score, n: qz.qs.length })} ${qz.score === qz.qs.length ? t('perfect') : qz.score >= 3 ? t('nice') : t('keepGoing')}</p><button class="btn" data-act="quiz-start" data-task="${x.id}">${t('playAgainQuiz')}</button>`
       : `<div class="quiz-q"><span class="muted small">${t('questionOf', { i: qz.i + 1, n: qz.qs.length })}</span><button class="btn small" data-act="quiz-replay" data-task="${x.id}">${t('replay')}</button></div>
          <div class="quiz-opts">${qz.pool.map(id => { const right = id === qz.qs[qz.i]; const cls = qz.picked ? (right ? 'right' : id === qz.picked ? 'wrong' : '') : ''; return `<button class="qopt ${cls}" data-act="quiz-pick" data-task="${x.id}" data-id="${id}" ${qz.picked ? 'disabled' : ''}><b lang="he">${glyph(id)}</b>${esc(tName(id))}</button>`; }).join('')}</div>
          ${qz.picked ? `<button class="btn primary" data-act="quiz-next" data-task="${x.id}">${qz.i + 1 < qz.qs.length ? t('next') : t('seeScore')}</button>` : ''}`}
   </div>`;
+}
+// the quiz only uses ta'amim that have a recording: the task's own first, topped up with other learned ones
+function quizPool(x) {
+  const has = id => !!S.tracks[trackKey('taam', id)];
+  const pool = x.taamim.filter(has); const extra = learnedTaamim().filter(id => has(id) && !pool.includes(id));
+  while (pool.length < 4 && extra.length) pool.push(extra.splice(Math.floor(Math.random() * extra.length), 1)[0]);
+  return pool;
 }
 
 // ── hunt task
@@ -658,7 +724,7 @@ function vHunt(x) {
 function vCustom(x) {
   const has = !!S.tracks[trackKey('task', x.id)];
   return `<div class="card"><p dir="auto">${esc(x.desc || t('customDefault'))}</p>
-    ${has ? `<div class="eyebrow">${t('tutorAudio')}</div><button class="btn" data-act="custom-play" data-task="${x.id}">${t('play')}</button>` : ''}</div>`;
+    ${has ? `<div class="eyebrow">${t('tutorAudio')}</div>${playBar(trackKey('task', x.id))}` : ''}</div>`;
 }
 
 // ───────────────────────── lesson workspace (review last week → plan next week)
@@ -730,7 +796,8 @@ function verseProgress() {
 }
 function builderTask(x, i) {
   let tracks = '';
-  if (x.type === 'taam') tracks = x.taamim.map(id => trackRow(trackKey('taam', id), `<span class="he-mark" lang="he">${glyph(id)}</span> ${esc(tName(id))}`)).join('');
+  if (x.type === 'taam') tracks = x.taamim.map(id => trackRow(trackKey('taam', id), `<span class="he-mark" lang="he">${glyph(id)}</span> ${esc(tName(id))}`)).join('')
+    + phrasesFor(x.taamim).map(g => trackRow(trackKey('group', g.id), `<span class="he-mark" lang="he">${phraseGlyphs(g.taamim)}</span>`, `<span lang="he" dir="rtl">${phraseHe(g.taamim)}</span>`)).join('');
   if (x.type === 'verses') tracks = slice(S.text, x.verses).map(v => trackRow(trackKey('verse', v.key), t('verseN', { r: verseLabel(v) }), `<span lang="he" dir="rtl">${esc(strip(v.t).split(' ').slice(0, 5).join(' '))}…</span>`)).join('');
   if (x.type === 'custom') tracks = trackRow(trackKey('task', x.id), '🎧', '');
   const meta = [t('type_' + x.type), x.verses ? refLabel(x.verses) : '', x.startStage ? t('startsScroll') : ''].filter(Boolean).join(' · ');
@@ -745,12 +812,14 @@ function builderTask(x, i) {
 }
 function trackRow(key, label, sub = '') {
   const has = !!S.tracks[key]; const recNow = UI.recKey === key; const up = UI.uploading === key;
-  return `<div class="track"><div class="grow"><b>${label}</b>${sub ? `<div class="muted small">${sub}</div>` : ''}</div>
-    <span class="pill ${has ? 'ok' : ''}">${up ? t('uploading') : has ? t('recYours') : t('recSynth')}</span>
-    <button class="icon-btn" data-act="tr-play" data-key="${esc(key)}" aria-label="▶">▶</button>
-    <button class="btn small rec ${recNow ? 'recording' : ''}" data-act="tr-rec" data-key="${esc(key)}">${recNow ? t('stop') : t('record')}</button>
-    <label class="btn small ghost">${t('upload')}<input type="file" accept="audio/*" data-upload="${esc(key)}" hidden></label>
-    ${has ? `<button class="icon-btn" data-act="tr-del" data-key="${esc(key)}" aria-label="🗑">🗑</button>` : ''}</div>`;
+  return `<div class="track ${recNow ? 'is-rec' : ''}">
+    <div class="track-head"><div class="grow"><b>${label}</b>${sub ? `<div class="muted small">${sub}</div>` : ''}</div>
+      ${up ? `<span class="pill cur">${t('uploading')}</span>` : ''}
+      <button class="btn small rec ${recNow ? 'recording' : ''}" data-act="tr-rec" data-key="${esc(key)}">${recNow ? t('stop') : t('record')}</button>
+      <label class="btn small ghost">${t('upload')}<input type="file" accept="audio/*" data-upload="${esc(key)}" hidden></label>
+      ${has ? `<button class="icon-btn" data-act="tr-del" data-key="${esc(key)}" aria-label="🗑">🗑</button>` : ''}</div>
+    ${recNow ? `<div class="recbar"><span class="dot"></span><span class="rtime" data-rtime>0:00</span><span class="meter-rec"><i data-meter></i></span></div>` : playBar(key)}
+  </div>`;
 }
 function heatmap(L) {
   const days = lessonDays(L);
@@ -776,12 +845,26 @@ function vHistory() {
 }
 function vLibrary() {
   const L = currentLesson(); const learned = learnedTaamim();
-  const groups = [...new Set(TAAMIM.map(x => x.group))];
+  const families = [...new Set(TAAMIM.map(x => x.group))];
+  const gd = UI.phraseDraft;
+  const presets = PRESET_PHRASES.filter(ids => !phrases().some(g => samePhrase(g.taamim, ids)));
   return `<h1 class="page-title">${t('taamimTitle')}</h1><p class="muted">${t('libIntro')}</p>
-  ${groups.map(g => `<h2 class="group">${esc(gName(g))}</h2><div class="lib">${TAAMIM.filter(x => x.group === g).map(x => {
-    const status = L && (L.new_taamim || []).includes(x.id) ? [t('thisWeek'), 'cur'] : learned.includes(x.id) ? [t('learned'), 'ok'] : [t('comingUp'), ''];
-    return `<div class="lib-item" style="--c:${x.color}"><b class="lg" lang="he">${glyph(x.id)}</b><div><div lang="he" class="he">${x.he}</div>${isHe() ? '' : `<div class="small">${esc(x.en)}</div>`}</div>
-      <span class="muted small">${countIn(x.id)}×</span><span class="pill ${status[1]}">${status[0]}</span><button class="icon-btn" data-act="taam-play" data-id="${x.id}" aria-label="▶">▶</button></div>`;
+  <div class="sec-head"><h2>${t('phrases')}</h2>${gd ? '' : `<button class="btn small" data-act="ph-new">${t('newPhrase')}</button>`}</div>
+  <p class="muted small">${t('phrasesIntro')}</p>
+  ${gd ? `<div class="card phrase-builder">
+    ${presets.length ? `<div class="lbl">${t('presets')}</div><div class="chips">${presets.map((ids, i) => `<button class="chip pick" data-act="ph-preset" data-i="${PRESET_PHRASES.indexOf(ids)}"><span lang="he" dir="rtl">${phraseHe(ids)}</span></button>`).join('')}</div>` : ''}
+    <div class="lbl">${t('customPhrase')}</div>
+    <div class="ph-draft" lang="he" dir="rtl">${gd.length ? `<b class="ph-glyphs">${phraseGlyphs(gd)}</b> <span>${phraseHe(gd)}</span>` : '…'}</div>
+    <div class="chips palette">${TAAMIM.map(x => `<button class="chip pick" style="--c:${x.color}" data-act="ph-add" data-id="${x.id}"><b class="he-mark">${glyph(x.id)}</b><span lang="he">${x.he}</span></button>`).join('')}</div>
+    <div class="row wrap"><button class="btn primary small" data-act="ph-save">${t('savePhrase')}</button><button class="btn ghost small" data-act="ph-clear">${t('clear')}</button><button class="btn ghost small" data-act="ph-cancel">${t('cancel')}</button></div>
+  </div>` : ''}
+  <div class="card">${phrases().map(g => trackRow(trackKey('group', g.id), `<span class="he-mark" lang="he">${phraseGlyphs(g.taamim)}</span>`,
+      `<span lang="he" dir="rtl">${phraseHe(g.taamim)}</span> <button class="linkbtn" data-act="ph-del" data-id="${g.id}">${t('deletePhrase')}</button>`)).join('') || `<p class="muted small">—</p>`}</div>
+  <h2 class="sec-head">${t('singles')}</h2>
+  ${families.map(g => `<h3 class="group">${esc(gName(g))}</h3><div class="card lib">${TAAMIM.filter(x => x.group === g).map(x => {
+    const status = L && (L.new_taamim || []).includes(x.id) ? [t('thisWeek'), 'cur'] : learned.includes(x.id) ? [t('learned'), 'ok'] : ['', ''];
+    return trackRow(trackKey('taam', x.id), `<span class="lg" lang="he" style="color:${x.color}">${glyph(x.id)}</span> <span lang="he">${x.he}</span>${isHe() ? '' : ` <span class="small">${esc(x.en)}</span>`}`,
+      `${countIn(x.id)}× ${status[0] ? `<span class="pill ${status[1]}">${status[0]}</span>` : ''}`);
   }).join('')}</div>`).join('')}`;
 }
 const parashahOptions = sel => ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'].map(b => `<optgroup label="${isHe() ? BOOK_HE[b] : b}">${PARASHOT.filter(p => p.book === b).map(p => `<option value="${p.slug}" ${p.slug === sel ? 'selected' : ''}>${isHe() ? p.he : `${esc(p.en)} · ${p.he}`}</option>`).join('')}</optgroup>`).join('');
@@ -867,17 +950,9 @@ const ACT = {
   },
 
   // ta'amim
-  async 'taam-play'(el) { el.classList.add('busy'); await playKey(trackKey('taam', el.dataset.id), () => Synth.playMotif(el.dataset.id)); el.classList.remove('busy'); },
-  async 'taam-along'(el) {
-    const id = el.dataset.id; el.classList.add('busy');
-    let url = null; try { url = await trackUrl(trackKey('taam', id)); } catch (e) {}
-    if (url) { for (let i = 0; i < 3; i++) if (!(await Synth.playUrl(url))) break; } else await Synth.playMotif(id, 0.9, 3);
-    el.classList.remove('busy');
-  },
   'quiz-start'(el) {
     const { task: x } = T(el);
-    const pool = [...x.taamim]; const extra = learnedTaamim().filter(id => !pool.includes(id));
-    while (pool.length < 4 && extra.length) pool.push(extra.splice(Math.floor(Math.random() * extra.length), 1)[0]);
+    const pool = quizPool(x); if (pool.length < 2) return toast(t('quizNeedRec'));
     const qs = Array.from({ length: 5 }, () => pool[Math.floor(Math.random() * pool.length)]);
     UI.quiz[x.id] = { pool, qs, i: 0, score: 0, picked: null }; render(); playQ(x);
   },
@@ -888,7 +963,6 @@ const ACT = {
     if (qz.i >= qz.qs.length) { addRep(x.id, 'quiz'); toast(t('quizDone')); }
     render(); if (qz.i < qz.qs.length) playQ(x);
   },
-  async 'custom-play'(el) { await playKey(trackKey('task', el.dataset.task)); },
 
   // hunt
   'hunt-target'(el) { huntUI(T(el).task).target = el.dataset.id; render(); },
@@ -909,7 +983,13 @@ const ACT = {
   // lesson planning
   'd-taam'(el) { const d = draft(); const i = d.taamim.indexOf(el.dataset.id); i >= 0 ? d.taamim.splice(i, 1) : d.taamim.push(el.dataset.id); saveDraft(d); render(); },
   'd-sugg-taam'() { const d = draft(); d.taamim = [...new Set([...d.taamim, ...suggestTaamim(d)])]; saveDraft(d); render(); },
-  'd-suggest'() { const d = draft(); d.tasks = [...d.tasks.filter(x => x.type === 'custom'), ...suggestTasks(d)]; saveDraft(d); render(); },
+  async 'd-suggest'() {
+    const d = draft(); d.tasks = [...d.tasks.filter(x => x.type === 'custom'), ...suggestTasks(d)]; saveDraft(d);
+    const known = id => d.taamim.includes(id) || learnedBefore(id);
+    const add = PRESET_PHRASES.filter(ids => ids.some(id => d.taamim.includes(id)) && ids.every(known) && !phrases().some(g => samePhrase(g.taamim, ids)));
+    if (add.length) await savePhrases([...phrases(), ...add.map(ids => ({ id: shortId(), taamim: ids }))]);
+    render();
+  },
   'd-add'() { const d = draft(); d.tasks.push({ id: shortId(), type: 'custom', title: '', desc: '', target: 1, freq: 'daily' }); saveDraft(d); render(); },
   'd-del'(el) { const d = draft(); d.tasks.splice(+el.dataset.i, 1); saveDraft(d); render(); },
   async 'd-save'(el) {
@@ -925,33 +1005,48 @@ const ACT = {
   },
 
   // recordings: the microphone is only needed here, during the lesson
-  async 'tr-play'(el) {
-    const k = el.dataset.key; el.classList.add('busy');
-    await playKey(k, () => {
-      if (k.startsWith('taam:')) return Synth.playMotif(k.slice(5));
-      const m = k.match(/ (\d+:\d+)$/); const v = m && S.text.verses[S.text.idx[m[1]]];
-      return v ? Synth.playWords(v.words, 1) : (toast(t('noTrack')), false);
-    });
-    el.classList.remove('busy');
-  },
   async 'tr-rec'(el) {
     const k = el.dataset.key;
-    if (Rec.active()) {
-      if (UI.recKey !== k) return toast(t('stopOther'));
+    if (UI.recKey && UI.recKey !== k) return toast(t('stopOther'));
+    if (UI.recKey === k) { // stop
       clearInterval(UI.recTimer); const r = await Rec.stop(); UI.recKey = null;
-      if (r && r.secs >= 0.5) { UI.uploading = k; render(); try { await saveTrack(k, r.blob); toast(t('recSaved')); } catch (e) { fail(e); } UI.uploading = null; }
-      render(); return;
+      const tooShort = !r || r.blob.size < 1500 || (r.duration != null ? r.duration < 0.4 : r.secs < 0.6) || r.peak < 0.003;
+      if (tooShort) { toast(t('recTooShort')); render(); return; }
+      UI.uploading = k; render();
+      try { await saveTrack(k, r.blob); toast(t('recSaved')); } catch (e) { fail(e); }
+      UI.uploading = null; render(); return;
     }
-    Synth.stop();
-    try { await Rec.start(); } catch (e) { return toast(t('micErr', { e: esc(e.message) })); }
+    if (Rec.active()) return;
+    Player.stop(); el.disabled = true; el.innerHTML = t('recStarting');
+    try { await Rec.start(); } catch (e) { el.disabled = false; el.innerHTML = t('record'); return toast(t('micErr', { e: esc(e.message) })); }
     UI.recKey = k; const t0 = Date.now(); render();
-    const sel = `[data-act="tr-rec"][data-key="${CSS.escape(k)}"]`;
-    const tick = () => { const b = document.querySelector(sel); if (b) b.innerHTML = `${t('stop')} · ${Math.floor((Date.now() - t0) / 1000)}s`; };
-    tick(); UI.recTimer = setInterval(tick, 500);
+    const tick = () => {
+      const s = Math.floor((Date.now() - t0) / 1000), tm = document.querySelector('[data-rtime]'), m = document.querySelector('[data-meter]');
+      if (tm) tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      if (m) m.style.width = Math.round(Rec.level() * 100) + '%';
+    };
+    tick(); UI.recTimer = setInterval(tick, 120);
   },
-  async 'tr-del'(el) { try { await deleteTrack(el.dataset.key); } catch (e) { fail(e); } render(); },
+  async 'tr-del'(el) { if (!confirm(t('recDelete'))) return; try { await deleteTrack(el.dataset.key); } catch (e) { fail(e); } render(); },
+
+  // phrases
+  'ph-new'() { UI.phraseDraft = []; render(); },
+  'ph-cancel'() { UI.phraseDraft = null; render(); },
+  'ph-clear'() { UI.phraseDraft = []; render(); },
+  'ph-add'(el) { UI.phraseDraft.push(el.dataset.id); render(); },
+  async 'ph-preset'(el) { await addPhrase(PRESET_PHRASES[+el.dataset.i]); },
+  async 'ph-save'() { const gd = UI.phraseDraft || []; if (gd.length < 2) return toast(t('needTwo')); if (await addPhrase(gd)) UI.phraseDraft = null; render(); },
+  async 'ph-del'(el) {
+    if (!confirm(t('confirmDeletePhrase'))) return;
+    const id = el.dataset.id; try { await deleteTrack(trackKey('group', id)); } catch (e) {}
+    await savePhrases(phrases().filter(g => g.id !== id)); render();
+  },
 };
-function playQ(x) { const qz = UI.quiz[x.id]; const id = qz.qs[qz.i]; playKey(trackKey('taam', id), () => Synth.playMotif(id)); }
+async function addPhrase(ids) {
+  if (phrases().some(g => samePhrase(g.taamim, ids))) { toast(t('phraseExists')); return false; }
+  await savePhrases([...phrases(), { id: shortId(), taamim: [...ids] }]); toast(t('phraseAdded')); render(); return true;
+}
+function playQ(x) { const qz = UI.quiz[x.id]; playKey(trackKey('taam', qz.qs[qz.i])); }
 
 // ───────────────────────── install as an app
 let deferredInstall = null;
@@ -1017,7 +1112,7 @@ async function onChange(e) {
 }
 function onInput(e) {
   const el = e.target; const b = el.dataset && el.dataset.bind; if (!b) return;
-  if (b === 'tempo') { const x = findTask(el.dataset.task).task; if (x) vUI(x).tempo = +el.value; return; }
+  if (b === 'tempo') { const x = findTask(el.dataset.task).task; if (x) vUI(x).tempo = +el.value; document.querySelectorAll('audio[data-verse]').forEach(a => { a.dataset.rate = el.value; a.playbackRate = +el.value; }); return; }
   if (b === 'font') { lsSet('bmFont', +el.value); const s = $('.sample'); if (s) s.style.fontSize = el.value + 'px'; return; }
   if (b === 'd.notes') { const d = draft(); d.notes = el.value; saveDraft(d); return; }
   if (b.startsWith('dt.') && el.type !== 'number') { const d = draft(); d.tasks[+el.dataset.i][b.slice(3)] = el.value; saveDraft(d); }

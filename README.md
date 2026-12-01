@@ -30,7 +30,10 @@ installable as an app (PWA), hosted on GitHub Pages.
   becomes a private address: plain English names stay readable (`noam@bimah.local`), any other name is hashed (`n-<sha256>@bimah.local`).
   The app keeps its own login storage, so it never picks up the sax app's session on the same site.
 - **Access:** every table row and every recording belongs to one account; row level security lets each login see only its own notebook.
-- **Recordings** are stored in the private `bm-audio` bucket. Each file is downloaded once per device and kept on the device (IndexedDB),
+- **Recordings:** every ta'am, phrase (ta'amim sung together, e.g. מרכא טפחא מנח אתנחתא; common ones are one tap) and verse
+  is recorded or uploaded by the user; nothing is synthesized. Recording prefers AAC (plays on every device), shows a live level meter,
+  and rejects empty/silent clips. Every recording has a play bar.
+- **Storage:** recordings live in the private `bm-audio` bucket. Each file is downloaded once per device and kept on the device (IndexedDB),
   so daily replays use no bandwidth and work offline.
 - **Text:** Sefaria doesn't allow direct browser requests from other sites, so the text ships with the app.
   To refresh it: `python tools/build_texts.py`.
@@ -42,4 +45,3 @@ Ketiv/qere: the reading stages show the qere (with nikud); the "from the scroll"
 ## Known limits
 - Haftarah text isn't included yet: add it as a custom task with the tutor's recording.
 - Combined parashot (e.g. Vayakhel–Pekudei) aren't offered as one reading yet; choose one and set a custom range.
-- Until the tutor records a track, playback uses a synthesized placeholder melody, not real nusach.

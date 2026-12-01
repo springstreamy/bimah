@@ -313,3 +313,27 @@ audio { width: 100%; margin: 8px 0 0; height: 36px; }
 .sheet-box ol { padding-inline-start: 20px; line-height: 1.7; }
 
 .hint.center { display: block; text-align: center; margin: 10px 0 0; }
+
+/* ───────── play bars, recording rows, phrases ───────── */
+.pbar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.pbar audio { flex: 1; min-width: 0; height: 38px; margin: 0; }
+.pbar .pl { font-size: 13px; font-weight: 600; min-width: 42px; color: var(--muted); }
+.pbar.empty { color: var(--muted); }
+.pbars { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.track { padding: 9px 0; border-top: 1px dashed var(--line); }
+.track:first-child { border-top: 0; }
+.track-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.track.is-rec { background: linear-gradient(90deg, transparent, var(--red-soft), transparent); border-radius: 10px; }
+.recbar { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 600; color: var(--red); }
+.recbar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1.2s infinite; }
+.meter-rec { flex: 1; height: 10px; background: #f1d9d6; border-radius: 99px; overflow: hidden; }
+.meter-rec i { display: block; height: 100%; width: 0; background: var(--red); transition: width .1s linear; }
+.lib .lg { font-family: var(--heb); font-size: 26px; font-weight: 400; }
+.phrase { padding: 8px 0; border-top: 1px dashed var(--line); }
+.phrase:first-of-type { border-top: 0; }
+.ph-text { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ph-glyphs { font-family: var(--heb); font-size: 24px; font-weight: 400; letter-spacing: 4px; }
+.phrase-builder .palette { max-height: 220px; overflow: auto; margin-bottom: 10px; }
+.ph-draft { font-size: 18px; min-height: 34px; padding: 6px 10px; background: var(--parchment); border-radius: 10px; margin-bottom: 10px; }
+.track { display: block; flex-wrap: nowrap; }
+.track .pbar { margin-top: 8px; }

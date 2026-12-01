@@ -29,6 +29,9 @@ create table if not exists public.bm_books (
   created_at   timestamptz not null default now()
 );
 
+-- Phrases: ta'amim recorded as they are sung together, e.g. [{"id": "x1", "taamim": ["mercha","tipcha","munach","etnachta"]}]
+alter table public.bm_books add column if not exists taam_groups jsonb not null default '[]'::jsonb;
+
 -- A lesson holds the tasks for the week that follows it.
 create table if not exists public.bm_lessons (
   id          uuid primary key default gen_random_uuid(),
