@@ -27,24 +27,16 @@ function heb(n) { // gematria for chapter / verse numbers
 const I18N = {
   en: {
     brand: 'Bimah', appTitle: 'Bimah · Bar Mitzvah Practice', loading: 'Loading…',
-    signIn: 'Log in', signUp: 'Create account', username: 'Username', password: 'Password', fullName: 'Full name',
-    uidHint: 'English letters, digits, . _ -', pwHint: 'At least 6 characters',
-    noAccount: 'New tutor? Create an account', haveAccount: 'Already have an account? Log in', studentLoginHint: 'Students: your tutor gives you your username and password.', welcomeTag: 'Bar mitzvah reading practice, between lessons.',
-    badId: 'The username can use English letters, digits, “.”, “_” and “-” (3–40 characters).', badPw: 'The password needs at least 6 characters.',
-    needName: 'Please enter your full name.', wrongLogin: 'Wrong username or password.', taken: 'That username is already taken.',
+    signIn: 'Enter', signUp: 'Create notebook', name: 'Name', password: 'Password',
+    nameHint: 'The student’s name, in any language. You’ll both use it to log in.', pwHint: 'At least 6 characters',
+    noAccount: 'New student? Create a notebook', haveAccount: 'Already have a notebook? Enter', welcomeTag: 'Bar mitzvah reading practice, between lessons.',
+    badPw: 'The password needs at least 6 characters.',
+    needName: 'Please enter a name.', wrongLogin: 'Wrong name or password.', taken: 'That name is already taken. Add a last name or an initial.',
     confirmOn: 'Email confirmation is switched on in Supabase. Turn off “Confirm email” in Authentication settings.',
     offline: 'No internet connection', offlineTx: 'Your practice is saved in the cloud. Connect to the internet and try again.', retry: 'Try again',
-    logout: 'Log out', signedInAs: 'Logged in as {name}',
-    myStudents: 'My students', studentsIntro: 'Add each student once. They log in with the username and password you set for them.',
-    noStudents: 'No students yet. Add your first one. (Are you a student? Ask your tutor to add you.)',
-    addStudent: '＋ Add student', addStudentTitle: 'Add a student', studentName: 'Student’s name', parashahLbl: 'Parashah',
-    newUser: 'Username for the student', newPass: 'Password for the student', loginFor: 'Login for the student',
-    addStudentHint: 'Give the student this username and password. If they already have an account, enter its username and password to link it.',
-    addStudentBtn: 'Add student', wrongExisting: 'That username already exists and the password doesn’t match.', alreadyStudent: 'Already your student.',
-    studentAdded: 'Added {name}. Login: {u}', yourAccount: 'Your account', yourName: 'Your name', yourUsername: 'Your username',
-    newPassword: 'New password', changePw: 'Change password', pwChanged: 'Password changed', nameSaved: 'Name saved',
-    withX: 'with {name}',
-    shalom: 'Shalom, {name}!', practiceOf: '{name}’s practice', daysToBM: 'days to the bar mitzvah', dayStreak: 'day streak', weekPracticed: 'of this week’s practice',
+    logout: 'Log out', yourAccount: 'Password', newPassword: 'New password', changePw: 'Change password', pwChanged: 'Password changed',
+    shalomAnon: 'Shalom!', nameFixed: '(this is also the login name)',
+    shalom: 'Shalom, {name}!', daysToBM: 'days to the bar mitzvah', dayStreak: 'day streak', weekPracticed: 'of this week’s practice',
     lastNotes: '📝 From the lesson · {d}', todaysPractice: 'Today’s practice', doneOf: '{n}/{m} done', nextLesson: 'Next lesson', today: 'Today', toSchedule: 'to be scheduled',
     noLessons: 'No lessons yet. Open the “Lesson” tab to plan the first week.',
     type_taam: 'Learn ta’amim', type_hunt: 'Ta’amim hunt', type_verses: 'Learn verses', type_custom: 'Task',
@@ -95,24 +87,16 @@ const I18N = {
   },
   he: {
     brand: 'בִּימָה', appTitle: 'בימה · תרגול לבר מצווה', loading: 'טוען…',
-    signIn: 'כניסה', signUp: 'יצירת חשבון', username: 'שם משתמש', password: 'סיסמה', fullName: 'שם מלא',
-    uidHint: 'אותיות באנגלית, ספרות, . _ -', pwHint: 'לפחות 6 תווים',
-    noAccount: 'מלמד חדש? יצירת חשבון', haveAccount: 'כבר יש חשבון? כניסה', studentLoginHint: 'תלמידים: שם המשתמש והסיסמה מתקבלים מהמלמד.', welcomeTag: 'תרגול קריאה לבר מצווה, בין שיעור לשיעור.',
-    badId: 'שם המשתמש יכול לכלול אותיות באנגלית, ספרות, ".", "_" ו־"-" (3–40 תווים).', badPw: 'הסיסמה צריכה לפחות 6 תווים.',
-    needName: 'נא להזין שם מלא.', wrongLogin: 'שם משתמש או סיסמה שגויים.', taken: 'שם המשתמש הזה כבר תפוס.',
+    signIn: 'כניסה', signUp: 'יצירת מחברת', name: 'שם', password: 'סיסמה',
+    nameHint: 'שם התלמיד, בכל שפה. שניכם נכנסים איתו.', pwHint: 'לפחות 6 תווים',
+    noAccount: 'תלמיד חדש? יצירת מחברת', haveAccount: 'כבר יש מחברת? כניסה', welcomeTag: 'תרגול קריאה לבר מצווה, בין שיעור לשיעור.',
+    badPw: 'הסיסמה צריכה לפחות 6 תווים.',
+    needName: 'נא להזין שם.', wrongLogin: 'שם או סיסמה שגויים.', taken: 'השם הזה כבר תפוס. הוסיפו שם משפחה או אות.',
     confirmOn: 'אישור אימייל מופעל ב־Supabase. יש לכבות את “Confirm email” בהגדרות Authentication.',
     offline: 'אין חיבור לאינטרנט', offlineTx: 'התרגול שמור בענן. התחברו לאינטרנט ונסו שוב.', retry: 'ניסיון חוזר',
-    logout: 'יציאה', signedInAs: 'מחובר/ת בתור {name}',
-    myStudents: 'התלמידים שלי', studentsIntro: 'מוסיפים כל תלמיד פעם אחת. התלמיד נכנס עם שם המשתמש והסיסמה שקבעתם לו.',
-    noStudents: 'עדיין אין תלמידים. הוסיפו את הראשון. (תלמיד? בקש מהמלמד שיוסיף אותך.)',
-    addStudent: '＋ הוספת תלמיד', addStudentTitle: 'הוספת תלמיד', studentName: 'שם התלמיד', parashahLbl: 'פרשה',
-    newUser: 'שם משתמש לתלמיד', newPass: 'סיסמה לתלמיד', loginFor: 'פרטי הכניסה של התלמיד',
-    addStudentHint: 'את שם המשתמש והסיסמה נותנים לתלמיד. אם כבר יש לו חשבון, הזינו את שם המשתמש והסיסמה שלו כדי לחבר אותו.',
-    addStudentBtn: 'הוספת התלמיד', wrongExisting: 'שם המשתמש הזה כבר קיים והסיסמה לא תואמת.', alreadyStudent: 'כבר תלמיד שלך.',
-    studentAdded: '{name} נוסף. כניסה: {u}', yourAccount: 'החשבון שלך', yourName: 'השם שלך', yourUsername: 'שם המשתמש שלך',
-    newPassword: 'סיסמה חדשה', changePw: 'שינוי סיסמה', pwChanged: 'הסיסמה שונתה', nameSaved: 'השם נשמר',
-    withX: 'עם {name}',
-    shalom: 'שלום, {name}!', practiceOf: 'התרגול של {name}', daysToBM: 'ימים לבר המצווה', dayStreak: 'ימים ברצף', weekPracticed: 'מהתרגול השבוע',
+    logout: 'יציאה', yourAccount: 'סיסמה', newPassword: 'סיסמה חדשה', changePw: 'שינוי סיסמה', pwChanged: 'הסיסמה שונתה',
+    shalomAnon: 'שלום!', nameFixed: '(זה גם השם לכניסה)',
+    shalom: 'שלום, {name}!', daysToBM: 'ימים לבר המצווה', dayStreak: 'ימים ברצף', weekPracticed: 'מהתרגול השבוע',
     lastNotes: '📝 מהשיעור · {d}', todaysPractice: 'התרגול של היום', doneOf: '{n}/{m} בוצעו', nextLesson: 'השיעור הבא', today: 'היום', toSchedule: 'טרם נקבע',
     noLessons: 'עדיין אין שיעורים. פתחו את לשונית “שיעור” כדי לתכנן את השבוע הראשון.',
     type_taam: 'לימוד טעמים', type_hunt: 'ציד טעמים', type_verses: 'לימוד פסוקים', type_custom: 'משימה',
@@ -231,21 +215,31 @@ function slice(text, [a, b]) {
   const i = text.idx[a], j = text.idx[b];
   return i == null || j == null ? [] : text.verses.slice(Math.min(i, j), Math.max(i, j) + 1);
 }
-const readingVerses = () => S.text ? slice(S.text, readingRange(S.pair, S.text)) : [];
+const readingVerses = () => S.text ? slice(S.text, readingRange(S.book, S.text)) : [];
 const countIn = id => readingVerses().reduce((a, v) => a + v.words.filter(w => w.taamim.includes(id)).length, 0);
 
 // ───────────────────────── Supabase
 let sb = null;
-const S = { user: null, me: null, users: {}, pairs: [], pair: null, lessons: [], logs: [], taskState: {}, tracks: {}, text: null, roster: {}, loading: true, channel: null };
+const S = { user: null, book: null, lessons: [], logs: [], taskState: {}, tracks: {}, text: null, loading: true, channel: null };
 const UI = { customReading: false, verse: {}, hunt: {}, quiz: {}, playing: false, recTimer: null, recKey: null, uploading: null, lastRoute: '', authMode: 'in', authErr: '' };
-const idToEmail = id => id.toLowerCase() + '@' + CONFIG.EMAIL_DOMAIN;
 const fail = e => toast(t('saveFail', { e: esc(e.message || e) }));
 async function q(promise) { const { data, error } = await promise; if (error) throw error; return data; }
+
+// Login is a name + password. Supabase wants an email, so the name becomes a private address:
+// plain English names stay readable (noam@bimah.local); any other name (e.g. "נעם", "Noam Levi") is hashed.
+const normName = n => String(n || '').normalize('NFC').trim().replace(/\s+/g, ' ');
+async function nameToEmail(name) {
+  const n = normName(name).toLowerCase();
+  if (/^[a-z0-9._-]{1,60}$/.test(n)) return `${n}@${CONFIG.EMAIL_DOMAIN}`;
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(n)));
+  return `n-${[...bytes].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40)}@${CONFIG.EMAIL_DOMAIN}`;
+}
 
 async function boot() {
   applyLang(); renderTop(); installRefresh();
   if (!window.supabase) { $('#app').innerHTML = `<div class="card empty"><h2>${t('offline')}</h2><p>${t('offlineTx')}</p><button class="btn primary" onclick="location.reload()">${t('retry')}</button></div>`; return; }
-  sb = window.supabase.createClient(CONFIG.SB_URL, CONFIG.SB_KEY);
+  // own storage key: the sax app lives on the same site and project, and must not share its login
+  sb = window.supabase.createClient(CONFIG.SB_URL, CONFIG.SB_KEY, { auth: { storageKey: 'bimah-auth' } });
   const { data } = await sb.auth.getSession();
   if (data && data.session) await startSession(data.session.user);
   else { S.loading = false; render(); }
@@ -253,85 +247,53 @@ async function boot() {
 async function startSession(user) {
   S.user = user; S.loading = true; render();
   try {
-    let me = (await q(sb.from('bm_users').select('*').eq('id', user.id)))[0];
-    if (!me) { // account created but profile row missing (e.g. interrupted sign-up)
-      const md = user.user_metadata || {};
-      me = (await q(sb.from('bm_users').insert({ id: user.id, username: md.username || user.email.split('@')[0], full_name: md.full_name || '' }).select()))[0];
-    }
-    S.me = me; S.users[me.id] = me;
-    await loadPairs();
-    const remembered = lsGet('bmPair', null);
-    const pick = S.pairs.find(p => p.id === remembered) || (S.pairs.length === 1 ? S.pairs[0] : null);
-    if (pick) await openPair(pick.id, false);
-    else if (S.pairs.length) await loadRoster();
+    let book = (await q(sb.from('bm_books').select('*').eq('user_id', user.id)))[0];
+    if (!book) book = (await q(sb.from('bm_books').insert({ user_id: user.id, name: (user.user_metadata || {}).name || '' }).select()))[0];
+    S.book = book;
+    await loadData();
+    subscribe();
+    prefetchTracks();
   } catch (e) { toast(t('syncFail', { e: esc(e.message || e) })); }
   S.loading = false; render();
   addEventListener('focus', refreshSoon);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSoon(); });
 }
-async function loadPairs() {
-  // the database only returns your own profiles; filtering here too keeps a misconfigured policy from leaking others
-  S.pairs = (await q(sb.from('bm_pairs').select('*').order('created_at'))).filter(p => p.student_id === S.me.id || p.tutor_id === S.me.id);
-  const ids = [...new Set(S.pairs.flatMap(p => [p.student_id, p.tutor_id]))].filter(id => !S.users[id]);
-  if (ids.length) (await q(sb.from('bm_users').select('*').in('id', ids))).forEach(u => { S.users[u.id] = u; });
-}
-async function loadRoster() {
-  const ids = S.pairs.map(p => p.id); if (!ids.length) return;
-  const [lessons, logs] = await Promise.all([
-    q(sb.from('bm_lessons').select('id,pair_id,date,tasks').in('pair_id', ids).order('date')),
-    q(sb.from('bm_logs').select('pair_id,task_id,day').in('pair_id', ids).gte('day', addDays(TODAY, -30))),
-  ]);
-  S.roster = {};
-  ids.forEach(id => { S.roster[id] = { lessons: lessons.filter(l => l.pair_id === id), logs: logs.filter(l => l.pair_id === id) }; });
-}
-async function fetchAll(table, cols, pid) { // page through results (Supabase returns at most 1000 rows per request)
+async function fetchAll(table, cols) { // page through results (Supabase returns at most 1000 rows per request)
   let out = [], from = 0;
   for (;;) {
-    const rows = await q(sb.from(table).select(cols).eq('pair_id', pid).order('created_at').range(from, from + 999));
+    const rows = await q(sb.from(table).select(cols).eq('user_id', S.user.id).order('created_at').range(from, from + 999));
     out = out.concat(rows); if (rows.length < 1000) return out; from += 1000;
   }
 }
-async function openPair(id, doRender = true) {
-  const p = S.pairs.find(x => x.id === id); if (!p) return;
-  if (S.pair && S.pair.id !== id) { UI.verse = {}; UI.hunt = {}; UI.quiz = {}; }
-  S.pair = p; lsSet('bmPair', id); S.rosterFresh = false;
-  await loadPairData();
-  subscribe();
-  if (doRender) render();
-  prefetchTracks();
-}
-async function loadPairData() {
-  const p = S.pair; if (!p) return;
-  const [lessons, logs, states, tracks, text] = await Promise.all([
-    q(sb.from('bm_lessons').select('*').eq('pair_id', p.id).order('date')),
-    fetchAll('bm_logs', 'id,task_id,day,stage,created_at', p.id),
-    q(sb.from('bm_task_state').select('*').eq('pair_id', p.id)),
-    q(sb.from('bm_tracks').select('*').eq('tutor_id', p.tutor_id)),
-    loadText(p.parashah),
+async function loadData() {
+  const uidv = S.user.id;
+  const [book, lessons, logs, states, tracks] = await Promise.all([
+    q(sb.from('bm_books').select('*').eq('user_id', uidv)),
+    q(sb.from('bm_lessons').select('*').eq('user_id', uidv).order('date')),
+    fetchAll('bm_logs', 'id,task_id,day,stage,created_at'),
+    q(sb.from('bm_task_state').select('*').eq('user_id', uidv)),
+    q(sb.from('bm_tracks').select('*').eq('user_id', uidv)),
   ]);
-  if (S.pair !== p) return; // switched profile meanwhile
-  S.lessons = lessons; S.logs = logs; S.text = text;
-  S.taskState = Object.fromEntries(states.map(s => [s.task_id, { stage: s.stage, mastered: s.mastered || [] }]));
+  if (book[0]) S.book = book[0];
+  S.text = await loadText(S.book.parashah);
+  S.lessons = lessons; S.logs = logs;
+  S.taskState = Object.fromEntries(states.map(x => [x.task_id, { stage: x.stage, mastered: x.mastered || [] }]));
   S.tracks = Object.fromEntries(tracks.map(r => [r.key, r]));
 }
-function subscribe() {
+function subscribe() { // the tutor's and the student's devices stay in sync during the lesson
   if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
-  const p = S.pair; if (!p) return;
-  const ch = sb.channel('bm-' + p.id);
-  ['bm_logs', 'bm_lessons', 'bm_task_state'].forEach(table => ch.on('postgres_changes', { event: '*', schema: 'public', table, filter: 'pair_id=eq.' + p.id }, refreshSoon));
-  ch.on('postgres_changes', { event: '*', schema: 'public', table: 'bm_tracks', filter: 'tutor_id=eq.' + p.tutor_id }, refreshSoon);
+  const ch = sb.channel('bm-' + S.user.id);
+  ['bm_books', 'bm_logs', 'bm_lessons', 'bm_task_state', 'bm_tracks'].forEach(table =>
+    ch.on('postgres_changes', { event: '*', schema: 'public', table, filter: 'user_id=eq.' + S.user.id }, refreshSoon));
   S.channel = ch.subscribe();
 }
 let refreshT = null;
 function refreshSoon() {
   clearTimeout(refreshT);
   refreshT = setTimeout(async () => {
-    if (!S.me) return;
+    if (!S.book) return;
     if (todayKey() !== TODAY) TODAY = todayKey();
-    try {
-      if (S.pair) await loadPairData(); else if (S.pairs.length) await loadRoster();
-      softRender();
-    } catch (e) { /* offline: keep what we have */ }
+    try { await loadData(); softRender(); } catch (e) { /* offline: keep what we have */ }
   }, 500);
 }
 // don't redraw under someone's fingers: wait while they type or record
@@ -342,17 +304,14 @@ function softRender() {
 }
 
 // ───────────────────────── domain helpers
-const user = id => S.users[id] || { full_name: '?', username: '?' };
-const nameOf = id => user(id).full_name || user(id).username;
-const first = s => String(s || '').split(' ')[0];
-const lessonsSorted = () => S.lessons;
+const first = x => String(x || '').split(' ')[0];
 const currentLesson = (ls = S.lessons) => { const past = ls.filter(l => l.date <= TODAY); return past[past.length - 1] || ls[0]; };
 const prevLesson = () => { const ls = S.lessons.filter(l => l.date < TODAY); return ls[ls.length - 1]; };
 const findTask = id => { for (const l of S.lessons) { const x = (l.tasks || []).find(k => k.id === id); if (x) return { task: x, lesson: l }; } return {}; };
 const reps = (tid, date, logs = S.logs) => logs.filter(l => l.task_id === tid && (!date || l.day === date)).length;
 const taskDone = (x, date = TODAY) => x.freq === 'once' ? reps(x.id) > 0 : reps(x.id, date) >= x.target;
 function tState(x) { return S.taskState[x.id] || defaultState(x); }
-function defaultState(x) { const i = x.startStage ? STAGES.findIndex(s => s.id === x.startStage) : 0; return { stage: STAGES[i].id, mastered: STAGES.slice(0, i).map(s => s.id) }; }
+function defaultState(x) { const i = x.startStage ? STAGES.findIndex(st => st.id === x.startStage) : 0; return { stage: STAGES[i].id, mastered: STAGES.slice(0, i).map(st => st.id) }; }
 function lessonDays(L) { const d = []; for (let i = 1; i <= 7; i++) { const x = addDays(L.date, i); if (x > TODAY) break; d.push(x); } return d; }
 function weekPct(L, logs = S.logs) {
   if (!L) return 0; const days = lessonDays(L); let got = 0, max = 0;
@@ -368,7 +327,6 @@ function streak(logs = S.logs) {
   while (days.has(d)) { n++; d = addDays(d, -1); }
   return n;
 }
-const lastPractice = logs => logs.map(l => l.day).sort().pop();
 const learnedTaamim = () => [...new Set(S.lessons.flatMap(l => l.new_taamim || []))];
 const learnedBefore = id => S.lessons.filter(l => l.date < TODAY).some(l => (l.new_taamim || []).includes(id));
 function verseLevel(v) {
@@ -389,7 +347,6 @@ function taskTitle(x) {
   return t('type_custom');
 }
 const ICON = { taam: '🎵', hunt: '🔍', verses: '📖', custom: '✅' };
-const isStudent = () => S.me && S.pair && S.me.id === S.pair.student_id;
 
 // ───────────────────────── tracks (recordings)
 const trackKey = (kind, id) => kind === 'taam' ? `taam:${id}` : kind === 'verse' ? `verse:${S.text.book} ${id}` : `task:${id}`;
@@ -408,18 +365,18 @@ async function prefetchTracks() { // so home practice works offline after the fi
   for (const k of keys) { if (S.tracks[k]) { try { await trackUrl(k); } catch (e) { /* offline */ } } }
 }
 async function saveTrack(key, blob) {
-  const p = S.pair; const ext = ({ 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/aac': 'aac' })[blob.type] || 'webm';
-  const path = `${p.tutor_id}/${uid()}.${ext}`;
+  const ext = ({ 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/aac': 'aac' })[blob.type] || 'webm';
+  const path = `${S.user.id}/${uid()}.${ext}`;
   const { error } = await sb.storage.from(CONFIG.BUCKET).upload(path, blob, { contentType: blob.type || 'audio/webm', cacheControl: '31536000' });
   if (error) throw error;
   const old = S.tracks[key];
-  const row = (await q(sb.from('bm_tracks').upsert({ tutor_id: p.tutor_id, key, path, mime: blob.type, updated_at: new Date().toISOString() }).select()))[0];
+  const row = (await q(sb.from('bm_tracks').upsert({ user_id: S.user.id, key, path, mime: blob.type, updated_at: new Date().toISOString() }).select()))[0];
   S.tracks[key] = row; AudioCache.put(path, blob); URLS[path] = URL.createObjectURL(blob);
   if (old && old.path !== path) sb.storage.from(CONFIG.BUCKET).remove([old.path]);
 }
 async function deleteTrack(key) {
   const row = S.tracks[key]; if (!row) return;
-  await q(sb.from('bm_tracks').delete().eq('tutor_id', row.tutor_id).eq('key', key));
+  await q(sb.from('bm_tracks').delete().eq('user_id', S.user.id).eq('key', key));
   delete S.tracks[key]; sb.storage.from(CONFIG.BUCKET).remove([row.path]);
 }
 async function playKey(key, fallback) {
@@ -429,7 +386,7 @@ async function playKey(key, fallback) {
 
 // ───────────────────────── writes
 async function addRep(tid, stage) {
-  const row = { id: uid(), pair_id: S.pair.id, task_id: tid, day: TODAY, stage };
+  const row = { id: uid(), user_id: S.user.id, task_id: tid, day: TODAY, stage };
   S.logs.push({ ...row, created_at: new Date().toISOString() });
   try { await q(sb.from('bm_logs').insert(row)); } catch (e) { S.logs = S.logs.filter(l => l.id !== row.id); fail(e); render(); }
 }
@@ -441,11 +398,11 @@ async function removeReps(tid, onlyLast, anyDay) {
 }
 async function saveState(x, st) {
   S.taskState[x.id] = st;
-  try { await q(sb.from('bm_task_state').upsert({ pair_id: S.pair.id, task_id: x.id, stage: st.stage, mastered: st.mastered, updated_at: new Date().toISOString() })); } catch (e) { fail(e); }
+  try { await q(sb.from('bm_task_state').upsert({ user_id: S.user.id, task_id: x.id, stage: st.stage, mastered: st.mastered, updated_at: new Date().toISOString() })); } catch (e) { fail(e); }
 }
-async function updatePair(fields) {
-  Object.assign(S.pair, fields);
-  try { await q(sb.from('bm_pairs').update(fields).eq('id', S.pair.id)); } catch (e) { fail(e); }
+async function updateBook(fields) {
+  Object.assign(S.book, fields);
+  try { await q(sb.from('bm_books').update(fields).eq('user_id', S.user.id)); } catch (e) { fail(e); }
 }
 
 // ───────────────────────── rendering shell
@@ -456,16 +413,13 @@ const route = () => (location.hash.slice(1) || '/home').split('/').filter(Boolea
 function applyLang() { document.documentElement.lang = LANG; document.documentElement.dir = isHe() ? 'rtl' : 'ltr'; document.title = t('appTitle'); }
 
 function render() {
-  const r = route(); const key = r.join('/') + '|' + (S.pair ? S.pair.id : '');
+  const r = route(); const key = r.join('/');
   if (key !== UI.lastRoute) { stopEverything(); UI.lastRoute = key; window.scrollTo(0, 0); }
   applyLang(); renderTop();
   let html;
-  const p = S.pair;
   try {
     if (S.loading) html = `<p class="loading">${t('loading')}</p>`;
-    else if (!S.me) html = vLogin();
-    else if (r[0] === 'add-student') html = vAddStudent();
-    else if (r[0] === 'students' || !p) html = vStudents();
+    else if (!S.book) html = vLogin();
     else if (r[0] === 'task') html = vTask(r[1]);
     else if (r[0] === 'lesson') html = vLesson();
     else if (r[0] === 'history') html = vHistory();
@@ -474,107 +428,67 @@ function render() {
     else html = vHome();
   } catch (e) { console.error(e); html = `<p class="card">Oops: ${esc(e.message)}</p>`; }
   $('#app').innerHTML = html;
-  const inPair = !S.loading && S.me && p && !['students', 'add-student'].includes(r[0]);
-  document.body.classList.toggle('has-nav', !!inPair);
-  document.body.classList.toggle('wide', r[0] === 'lesson' || (!inPair && !!S.me));
-  $('#bottomnav').innerHTML = !inPair ? '' : [['home', '🏠'], ['lesson', '🧑‍🏫'], ['history', '🗓️'], ['taamim', '🎵'], ['settings', '👤']]
+  const inBook = !S.loading && !!S.book;
+  document.body.classList.toggle('has-nav', inBook);
+  document.body.classList.toggle('wide', r[0] === 'lesson');
+  $('#bottomnav').innerHTML = !inBook ? '' : [['home', '🏠'], ['lesson', '🧑‍🏫'], ['history', '🗓️'], ['taamim', '🎵'], ['settings', '👤']]
     .map(([k, i]) => `<a href="#/${k}" class="${(r[0] || 'home') === k || (k === 'home' && r[0] === 'task') ? 'active' : ''}"><span>${i}</span>${t('nav_' + (k === 'settings' ? 'profile' : k))}</a>`).join('');
 }
 function renderTop() {
-  const p = S.pair, me = S.me;
-  const other = x => x.student_id === me.id ? x.tutor_id : x.student_id;
+  const b = S.book;
   $('#topbar').innerHTML = `
     <a class="brand" href="#/home"><img src="icon-192.png" alt="" class="logo">${t('brand')}</a>
-    ${me && p && S.pairs.length > 1 ? `<select class="who" data-bind="pair">${S.pairs.map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(first(nameOf(x.student_id)))} · ${esc(parName(x.parashah))}</option>`).join('')}</select>`
-      : me && p ? `<span class="who static">${esc(t('withX', { name: nameOf(other(p)) }))}</span>` : ''}
+    ${b && b.name ? `<span class="who static" dir="auto">${esc(b.name)}</span>` : ''}
     <div class="top-end">
       <button class="lang-btn" id="inst" data-act="install" hidden></button>
       <button class="lang-btn" data-act="lang" title="Language / שפה">${isHe() ? 'EN' : 'עב'}</button>
-      ${me ? `<button class="avatar-btn" data-act="logout" title="${esc(t('signedInAs', { name: me.username }))} · ${t('logout')}">${esc((me.full_name || me.username)[0].toUpperCase())}</button>` : ''}
+      ${b ? `<button class="avatar-btn" data-act="logout" title="${t('logout')}">⏏</button>` : ''}
     </div>`;
   installRefresh();
 }
 function stopEverything() { Synth.stop(); UI.playing = false; clearInterval(UI.recTimer); if (Rec.active()) Rec.stop(); UI.recKey = null; }
 
-// ───────────────────────── auth & profiles
+// ───────────────────────── login: one name, one password
 function vLogin() {
   const up = UI.authMode === 'up';
   return `<form class="auth" id="authf" novalidate>
     <div class="auth-hero"><img src="icon-192.png" alt="" class="logo-lg"><h1>${t('brand')}</h1><p class="muted">${t('welcomeTag')}</p></div>
     <div class="card form">
-      ${up ? `<label>${t('fullName')}<input id="a-name" autocomplete="name"></label>` : ''}
-      <label>${t('username')}<input id="a-user" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr">${up ? `<span class="hint">${t('uidHint')}</span>` : ''}</label>
+      <label>${t('name')}<input id="a-name" autocomplete="username" autocapitalize="words" spellcheck="false" dir="auto">${up ? `<span class="hint">${t('nameHint')}</span>` : ''}</label>
       <label>${t('password')}<input id="a-pass" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" dir="ltr">${up ? `<span class="hint">${t('pwHint')}</span>` : ''}</label>
       <p class="err" role="alert">${esc(UI.authErr)}</p>
       <button class="btn primary full" type="submit">${up ? t('signUp') : t('signIn')}</button>
       <button class="linkbtn center" type="button" data-act="auth-mode">${up ? t('haveAccount') : t('noAccount')}</button>
-      ${up ? '' : `<p class="hint center">${t('studentLoginHint')}</p>`}
     </div>
     <p class="credit">${t('credit')}</p></form>`;
 }
 async function submitAuth(e) {
   e.preventDefault();
   const up = UI.authMode === 'up';
-  const name = up ? $('#a-name').value.trim() : '', id = $('#a-user').value.trim().toLowerCase(), pw = $('#a-pass').value;
+  const name = normName($('#a-name').value), pw = $('#a-pass').value;
   const err = m => { UI.authErr = m; const el = $('.auth .err'); if (el) el.textContent = m; };
-  if (!/^[a-z0-9._-]{3,40}$/.test(id)) return err(t('badId'));
+  if (name.length < 2) return err(t('needName'));
   if (pw.length < 6) return err(t('badPw'));
-  if (up && !name) return err(t('needName'));
   const btn = $('#authf button[type=submit]'); btn.disabled = true; err('');
-  const r = up ? await sb.auth.signUp({ email: idToEmail(id), password: pw, options: { data: { username: id, full_name: name } } })
-               : await sb.auth.signInWithPassword({ email: idToEmail(id), password: pw });
+  const email = await nameToEmail(name);
+  const r = up ? await sb.auth.signUp({ email, password: pw, options: { data: { name } } })
+               : await sb.auth.signInWithPassword({ email, password: pw });
   btn.disabled = false;
   if (r.error) { const m = r.error.message || ''; return err(/already|registered|exists/i.test(m) ? t('taken') : /invalid login|credentials/i.test(m) ? t('wrongLogin') : m); }
   if (!r.data.session) return err(t('confirmOn'));
-  if (up) { try { await q(sb.from('bm_users').insert({ id: r.data.user.id, username: id, full_name: name })); } catch (e2) { if (!/duplicate/i.test(e2.message)) return err(e2.message); } }
   UI.authErr = ''; location.hash = '#/home'; await startSession(r.data.session.user);
-}
-
-function vStudents() {
-  if (!S.rosterFresh && S.pairs.length) { S.rosterFresh = true; loadRoster().then(render).catch(() => {}); }
-  return `<div class="t-head"><div><h1 class="page-title">${t('myStudents')}</h1><p class="muted">${t('studentsIntro')}</p></div><a class="btn primary" href="#/add-student">${t('addStudent')}</a></div>
-  ${S.pairs.length ? `<div class="roster">${S.pairs.map(p => {
-    const R = S.roster[p.id] || { lessons: [], logs: [] }; const L = currentLesson(R.lessons);
-    const pct = weekPct(L, R.logs); const last = lastPractice(R.logs); const idle = last ? diffDays(last, TODAY) : null;
-    const meTutor = p.tutor_id === S.me.id;
-    return `<button class="card stu" data-act="open-profile" data-id="${p.id}">
-      <div class="stu-top"><div class="avatar">${esc((nameOf(p.student_id)[0] || '?').toUpperCase())}</div><div><h3>${esc(nameOf(p.student_id))}</h3>
-        <div class="muted small"><span lang="he">${esc(PAR[p.parashah] ? PAR[p.parashah].he : p.parashah)}</span>${isHe() ? '' : ' · ' + esc(parName(p.parashah))}</div>
-        <div class="muted small" dir="ltr">${esc(user(p.student_id).username)}</div>${meTutor ? '' : `<div class="muted small">${t('tutorLbl')}: ${esc(nameOf(p.tutor_id))}</div>`}</div></div>
-      <div class="meter"><div style="width:${pct}%;background:${pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--gold)' : 'var(--red)'}"></div></div>
-      <div class="stu-stats"><span>${t('pctWeek', { p: `<b>${pct}</b>` })}</span><span>🔥 ${streak(R.logs)}</span>${p.bm_date ? `<span>🎂 ${diffDays(TODAY, p.bm_date)}</span>` : ''}</div>
-      <div class="flags">${idle == null ? `<span class="pill">${t('neverPracticed')}</span>` : idle >= 2 ? `<span class="pill bad">${t('noPracticeN', { n: idle })}</span>` : `<span class="pill ok">${idle === 0 ? t('practicedToday') : t('practicedYesterday')}</span>`}${L && addDays(L.date, 7) <= TODAY ? `<span class="pill cur">${t('lessonDue')}</span>` : ''}</div>
-    </button>`;
-  }).join('')}</div>` : `<p class="card muted">${t('noStudents')}</p>`}`;
-}
-const parashahOptions = sel => ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'].map(b => `<optgroup label="${isHe() ? BOOK_HE[b] : b}">${PARASHOT.filter(p => p.book === b).map(p => `<option value="${p.slug}" ${p.slug === sel ? 'selected' : ''}>${isHe() ? p.he : `${esc(p.en)} · ${p.he}`}</option>`).join('')}</optgroup>`).join('');
-function vAddStudent() {
-  return `<a class="back" href="#/students">${t('back')}</a><h1 class="page-title">${t('addStudentTitle')}</h1>
-  <form class="card form" id="addf" novalidate>
-    <label>${t('studentName')}<input id="as-name" autocomplete="off" dir="auto"></label>
-    <label>${t('parashahLbl')}<select id="as-par">${parashahOptions('bereshit')}</select></label>
-    <label>${t('bmDate')}<input type="date" id="as-date"></label>
-    <div class="lbl">${t('loginFor')}</div>
-    <div class="row wrap">
-      <label class="grow">${t('newUser')}<input id="as-user" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"><span class="hint">${t('uidHint')}</span></label>
-      <label class="grow">${t('newPass')}<input id="as-pass" autocomplete="new-password" dir="ltr"><span class="hint">${t('pwHint')}</span></label>
-    </div>
-    <p class="hint">${t('addStudentHint')}</p>
-    <p class="err" role="alert"></p>
-    <button class="btn primary full" type="submit">${t('addStudentBtn')}</button>
-  </form>`;
 }
 
 // ───────────────────────── home
 function vHome() {
-  const p = S.pair; const L = currentLesson(); const sName = first(nameOf(p.student_id));
+  const p = S.book; const L = currentLesson(); const sName = first(p.name);
   const next = L ? addDays(L.date, 7) : null;
   const doneToday = L ? (L.tasks || []).filter(x => taskDone(x)).length : 0;
   const par = PAR[p.parashah];
   return `
   <section class="hero">
     <div class="hero-top">
-      <div><div class="eyebrow">${fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1>${isStudent() ? t('shalom', { name: `<bdi>${esc(sName)}</bdi>` }) : t('practiceOf', { name: `<bdi>${esc(sName)}</bdi>` })}</h1></div>
+      <div><div class="eyebrow">${fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' })}</div><h1>${sName ? t('shalom', { name: `<bdi>${esc(sName)}</bdi>` }) : t('shalomAnon')}</h1></div>
       <a class="parashah-badge" href="#/settings"><span class="he">פרשת ${par ? par.he : ''}</span>${isHe() ? '' : `<span>${esc(parName(p.parashah))}</span>`}</a>
     </div>
     <div class="stats">
@@ -748,13 +662,13 @@ function vCustom(x) {
 }
 
 // ───────────────────────── lesson workspace (review last week → plan next week)
-const draftKey = () => 'bmDraft-' + S.pair.id;
+const draftKey = () => 'bmDraft-' + S.user.id;
 function draft() {
   let d = lsGet(draftKey(), null);
   const todayL = S.lessons.find(l => l.date === TODAY);
   if (d && d.day !== TODAY) d = null; // drafts are for today's lesson only
   if (!d) {
-    const [r0, r1] = readingRange(S.pair, S.text);
+    const [r0, r1] = readingRange(S.book, S.text);
     if (todayL) d = { day: TODAY, editingId: todayL.id, from: todayL.verses_from || r0, to: todayL.verses_to || r0, taamim: [...(todayL.new_taamim || [])], notes: todayL.notes || '', tasks: (todayL.tasks || []).map(x => ({ ...x })) };
     else {
       const ends = S.lessons.flatMap(l => (l.tasks || []).filter(x => x.type === 'verses' && x.startStage !== 'scroll').map(x => S.text.idx[x.verses[1]])).filter(i => i != null);
@@ -769,7 +683,7 @@ function draft() {
 const saveDraft = d => lsSet(draftKey(), d);
 const suggestTaamim = d => [...new Set(slice(S.text, [d.from, d.to]).flatMap(v => v.words.flatMap(w => w.taamim)))].filter(id => !learnedBefore(id) && !d.taamim.includes(id));
 function suggestTasks(d) {
-  const [r0] = readingRange(S.pair, S.text);
+  const [r0] = readingRange(S.book, S.text);
   const out = [];
   if (d.taamim.length) {
     out.push({ id: shortId(), type: 'taam', taamim: [...d.taamim], target: 3, freq: 'daily' });
@@ -782,10 +696,10 @@ function suggestTasks(d) {
   return out;
 }
 function vLesson() {
-  const p = S.pair; const prev = prevLesson(); const d = draft();
+  const p = S.book; const prev = prevLesson(); const d = draft();
   const sugg = suggestTaamim(d); const groups = [...new Set(TAAMIM.map(x => x.group))];
   const rv = readingVerses(); const opts = sel => rv.map(v => `<option value="${v.key}" ${v.key === sel ? 'selected' : ''}>${verseLabel(v)} · ${esc(strip(v.t).split(' ').slice(0, 3).join(' '))}</option>`).join('');
-  return `<div class="t-head"><div><div class="eyebrow">${esc(nameOf(p.student_id))} · ${esc(parName(p.parashah))}</div><h1 class="page-title">${t('lessonTitle', { date: fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' }) })}</h1></div></div>
+  return `<div class="t-head"><div><div class="eyebrow"><bdi>${esc(p.name)}</bdi> · ${esc(parName(p.parashah))}</div><h1 class="page-title">${t('lessonTitle', { date: fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' }) })}</h1></div></div>
   <section class="step"><div class="step-head"><span class="step-n">1</span><h2>${t('step1')}</h2>${prev ? `<span class="muted small">${t('lessonOf', { d: fmt(prev.date) })} · ${weekPct(prev)}% · 🔥 ${streak()}</span>` : ''}</div>
     ${prev ? `<p class="muted small">${t('reviewIntro')}</p><div class="t-grid">
       <div class="card span2">${heatmap(prev)}</div>
@@ -870,6 +784,7 @@ function vLibrary() {
       <span class="muted small">${countIn(x.id)}×</span><span class="pill ${status[1]}">${status[0]}</span><button class="icon-btn" data-act="taam-play" data-id="${x.id}" aria-label="▶">▶</button></div>`;
   }).join('')}</div>`).join('')}`;
 }
+const parashahOptions = sel => ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'].map(b => `<optgroup label="${isHe() ? BOOK_HE[b] : b}">${PARASHOT.filter(p => p.book === b).map(p => `<option value="${p.slug}" ${p.slug === sel ? 'selected' : ''}>${isHe() ? p.he : `${esc(p.en)} · ${p.he}`}</option>`).join('')}</optgroup>`).join('');
 function readingPreset(p, text) {
   const [a, b] = readingRange(p, text); const vs = text.verses; const meta = PAR[p.parashah];
   if (a === vs[0].key && b === vs[vs.length - 1].key) return 'full';
@@ -878,12 +793,12 @@ function readingPreset(p, text) {
   return 'custom';
 }
 function vSettings() {
-  const p = S.pair; const text = S.text; const preset = readingPreset(p, text); const [a, b] = readingRange(p, text);
+  const p = S.book; const text = S.text; const preset = readingPreset(p, text); const [a, b] = readingRange(p, text);
   const aliyot = (PAR[p.parashah].aliyot || []);
   const opts = sel => text.verses.map(v => `<option value="${v.key}" ${v.key === sel ? 'selected' : ''}>${verseLabel(v)} · ${esc(strip(v.t).split(' ').slice(0, 3).join(' '))}</option>`).join('');
   return `<h1 class="page-title">${t('settings')}</h1>
-  <div class="card pair"><div><div class="eyebrow">${t('studentLbl')}</div><b>${esc(nameOf(p.student_id))}</b> <code>${esc(user(p.student_id).username)}</code></div><div><div class="eyebrow">${t('tutorLbl')}</div><b>${esc(nameOf(p.tutor_id))}</b> <code>${esc(user(p.tutor_id).username)}</code></div></div>
   <div class="card form">
+    <div class="lbl">${t('name')}: <bdi>${esc(p.name || '')}</bdi> <span class="hint">${t('nameFixed')}</span></div>
     <label>${t('parashah')}<select data-bind="p.parashah">${parashahOptions(p.parashah)}</select></label>
     <label>${t('reading')}<select data-bind="p.preset">
       <option value="full" ${preset === 'full' ? 'selected' : ''}>${t('preset_full')} · ${t('versesN', { n: text.verses.length })}</option>
@@ -900,12 +815,9 @@ function vSettings() {
     <div class="hebrew sample" dir="rtl" lang="he" style="font-size:${lsGet('bmFont', 34)}px">${esc(readingVerses()[0] ? readingVerses()[0].words.map(w => w.raw).join(' ') : '')}</div>
   </div>
   <div class="card form"><h2>${t('yourAccount')}</h2>
-    <label>${t('yourName')}<input data-bind="me.full_name" value="${esc(S.me.full_name || '')}" dir="auto"></label>
-    <div class="lbl">${t('yourUsername')}: <code>${esc(S.me.username)}</code></div>
     <div class="row wrap"><label class="grow">${t('newPassword')}<input type="password" id="new-pw" autocomplete="new-password" dir="ltr"></label><button class="btn small" data-act="change-pw">${t('changePw')}</button></div>
   </div>
-  <div class="row wrap">${S.pair.tutor_id === S.me.id ? `<a class="btn ghost" href="#/students">${t('allStudents')}</a><a class="btn ghost" href="#/add-student">${t('addStudent')}</a>` : ''}
-    <button class="btn ghost" data-act="logout">${t('logout')}</button>${S.pair.tutor_id === S.me.id ? `<button class="btn ghost danger" data-act="del-pair">${t('removeStudent')}</button>` : ''}</div>
+  <div class="row wrap"><button class="btn ghost" data-act="logout">${t('logout')}</button></div>
   <p class="credit">${t('credit')}</p>`;
 }
 
@@ -913,20 +825,12 @@ function vSettings() {
 const T = el => findTask(el.dataset.task);
 const ACT = {
   'auth-mode'() { UI.authMode = UI.authMode === 'up' ? 'in' : 'up'; UI.authErr = ''; render(); },
-  async logout() { stopEverything(); if (S.channel) sb.removeChannel(S.channel); await sb.auth.signOut(); lsSet('bmPair', null); location.hash = '#/home'; location.reload(); },
+  async logout() { stopEverything(); if (S.channel) sb.removeChannel(S.channel); await sb.auth.signOut(); location.hash = '#/home'; location.reload(); },
   lang() { LANG = isHe() ? 'en' : 'he'; lsSet('bmLang', LANG); render(); },
-  async 'open-profile'(el) { S.loading = true; render(); try { await openPair(el.dataset.id, false); } catch (e) { fail(e); } S.loading = false; location.hash = '#/home'; render(); },
   async 'change-pw'() {
     const pw = $('#new-pw').value; if (pw.length < 6) return toast(t('badPw'));
     const { error } = await sb.auth.updateUser({ password: pw }); if (error) return fail(error);
     $('#new-pw').value = ''; toast(t('pwChanged'));
-  },
-  async 'del-pair'() {
-    if (!confirm(t('removeConfirm'))) return;
-    try { await q(sb.from('bm_pairs').delete().eq('id', S.pair.id)); } catch (e) { return fail(e); }
-    S.pairs = S.pairs.filter(p => p.id !== S.pair.id); S.pair = null; lsSet('bmPair', null);
-    if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
-    await loadRoster(); location.hash = '#/students'; render();
   },
   fs(el) { const v = Math.max(20, Math.min(64, lsGet('bmFont', 34) + +el.dataset.d)); lsSet('bmFont', v); const tp = $('#tp'); if (tp) tp.style.setProperty('--fs', v + 'px'); },
   install() { if (deferredInstall) { const pr = deferredInstall; deferredInstall = null; pr.prompt(); installRefresh(); } else showInstall(); },
@@ -1011,7 +915,7 @@ const ACT = {
   async 'd-save'(el) {
     const d = draft(); if (!d.tasks.length) return toast(t('needTask'));
     const tasks = d.tasks.map(x => x.type === 'custom' ? { ...x, title: x.title || t('type_custom') } : x);
-    const row = { pair_id: S.pair.id, date: TODAY, verses_from: d.from, verses_to: d.to, new_taamim: d.taamim, notes: d.notes || '', tasks, updated_at: new Date().toISOString() };
+    const row = { user_id: S.user.id, date: TODAY, verses_from: d.from, verses_to: d.to, new_taamim: d.taamim, notes: d.notes || '', tasks, updated_at: new Date().toISOString() };
     el.disabled = true;
     try {
       if (d.editingId) { const r = (await q(sb.from('bm_lessons').update(row).eq('id', d.editingId).select()))[0]; S.lessons = S.lessons.map(l => l.id === r.id ? r : l); }
@@ -1069,42 +973,8 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.dataset.act === 'peek') return;
   const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); fn(el, e); }
 });
-document.addEventListener('submit', e => { if (e.target.id === 'authf') submitAuth(e); if (e.target.id === 'addf') addStudent(e); });
+document.addEventListener('submit', e => { if (e.target.id === 'authf') submitAuth(e); });
 
-// The tutor creates (or links) the student's login and the pairing in one step.
-// A second client that stores no session signs in as the student, so the tutor stays logged in.
-async function addStudent(e) {
-  e.preventDefault();
-  const name = $('#as-name').value.trim(), un = $('#as-user').value.trim().toLowerCase(), pw = $('#as-pass').value;
-  const err = m => { const el = $('#addf .err'); if (el) el.textContent = m; };
-  if (!name) return err(t('needName'));
-  if (!/^[a-z0-9._-]{3,40}$/.test(un)) return err(t('badId'));
-  if (pw.length < 6) return err(t('badPw'));
-  const btn = $('#addf button[type=submit]'); btn.disabled = true; err('');
-  try {
-    const aux = window.supabase.createClient(CONFIG.SB_URL, CONFIG.SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'bm-aux' } });
-    let r = await aux.auth.signUp({ email: idToEmail(un), password: pw, options: { data: { username: un, full_name: name } } });
-    if (r.error && /already|registered|exists/i.test(r.error.message || '')) {
-      r = await aux.auth.signInWithPassword({ email: idToEmail(un), password: pw });
-      if (r.error) throw new Error(t('wrongExisting'));
-    } else if (r.error) throw r.error;
-    if (!r.data.session) throw new Error(t('confirmOn'));
-    const sid = r.data.user.id;
-    if (sid === S.me.id) throw new Error(t('badId'));
-    const existing = (await q(aux.from('bm_users').select('*').eq('id', sid)))[0];
-    if (!existing) await q(aux.from('bm_users').insert({ id: sid, username: un, full_name: name }));
-    else if (!existing.full_name) await q(aux.from('bm_users').update({ full_name: name }).eq('id', sid));
-    await aux.auth.signOut({ scope: 'local' });
-    S.users[sid] = { id: sid, username: un, full_name: (existing && existing.full_name) || name };
-    let pair = S.pairs.find(x => x.student_id === sid && x.tutor_id === S.me.id);
-    if (pair) toast(t('alreadyStudent'));
-    else {
-      pair = (await q(sb.from('bm_pairs').insert({ student_id: sid, tutor_id: S.me.id, parashah: $('#as-par').value, bm_date: $('#as-date').value || null }).select()))[0];
-      S.pairs.push(pair); toast(t('studentAdded', { name: esc(name), u: esc(un) }));
-    }
-    await openPair(pair.id, false); location.hash = '#/lesson'; render();
-  } catch (ex) { btn.disabled = false; err(ex.message || String(ex)); }
-}
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-act="peek"]')) { const tp = $('#tp'); tp && tp.classList.add('peek'); } });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { const tp = $('#tp'); if (tp) tp.classList.remove('peek'); }));
 document.addEventListener('contextmenu', e => { if (e.target.closest('[data-act="peek"]')) e.preventDefault(); });
@@ -1121,26 +991,20 @@ async function onChange(e) {
   }
   const b = el.dataset.bind; if (!b) return;
   const val = el.type === 'checkbox' ? el.checked : el.value;
-  if (b === 'pair') { S.loading = true; render(); try { await openPair(val, false); } catch (err) { fail(err); } S.loading = false; location.hash = '#/home'; render(); return; }
   if (b === 'lang') { LANG = val; lsSet('bmLang', LANG); render(); return; }
   if (b === 'font') { lsSet('bmFont', +val); return; }
   if (b === 'tempo') return;
-  if (b === 'me.full_name') {
-    const v = val.trim(); if (!v) return;
-    try { await q(sb.from('bm_users').update({ full_name: v }).eq('id', S.me.id)); S.me.full_name = v; S.users[S.me.id] = S.me; toast(t('nameSaved')); render(); } catch (err) { fail(err); }
-    return;
-  }
   const [scope, field] = b.split('.');
   if (scope === 'p') {
-    if (field === 'parashah') { S.text = await loadText(val); localStorage.removeItem(draftKey()); UI.customReading = false; await updatePair({ parashah: val, reading_from: null, reading_to: null }); }
+    if (field === 'parashah') { S.text = await loadText(val); localStorage.removeItem(draftKey()); UI.customReading = false; await updateBook({ parashah: val, reading_from: null, reading_to: null }); }
     else if (field === 'preset') {
       UI.customReading = val === 'custom';
-      const vs = S.text.verses; const al = PAR[S.pair.parashah].aliyot || [];
+      const vs = S.text.verses; const al = PAR[S.book.parashah].aliyot || [];
       const r = val === 'full' ? [null, null] : val === 'maftir' ? [vs[vs.length - 3].key, vs[vs.length - 1].key]
-        : val === 'custom' ? readingRange(S.pair, S.text) : al[+val.slice(1) - 1];
-      await updatePair({ reading_from: r[0], reading_to: r[1] });
+        : val === 'custom' ? readingRange(S.book, S.text) : al[+val.slice(1) - 1];
+      await updateBook({ reading_from: r[0], reading_to: r[1] });
     }
-    else await updatePair({ [field]: field === 'bm_date' ? (val || null) : val });
+    else await updateBook({ [field]: field === 'bm_date' ? (val || null) : val });
     toast(t('saved')); render(); return;
   }
   if (scope === 'd') {

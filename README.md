@@ -1,7 +1,7 @@
 # בימה · Bimah
 
-Bar mitzvah reading practice between lessons. The tutor adds each student;
-in the lesson they review last week's practice, then plan next week's tasks and record the tracks;
+Bar mitzvah reading practice between lessons: one notebook per student, which the student and the tutor use together.
+In the lesson they review last week's practice, then plan next week's tasks and record the tracks;
 at home the student practices the ta'amim and verses and ticks off rounds.
 
 Same setup as the saxophone practice book: plain HTML/CSS/JS with no build step, Supabase for login, data and recordings,
@@ -21,15 +21,15 @@ installable as an app (PWA), hosted on GitHub Pages.
 ## Setup (once)
 1. Apply `supabase/setup.sql` to the **sax-practice** project (safe to re-run after changes):
    `supabase db query --remote=ymvbwvdrtqsryexovwhy --yes -f supabase/setup.sql`
-   (or paste it into the dashboard's SQL Editor). It only creates `bm_*` objects and the private `bm-audio` bucket; the sax app's data is untouched.
-2. Authentication → "Confirm email" must stay **off** (it already is for the sax app); usernames are turned into `<username>@bimah.local`.
+   (or paste it into the dashboard's SQL Editor). It only touches `bm_*` objects and the private `bm-audio` bucket; the sax app's data is untouched.
+2. Authentication → "Confirm email" must stay **off** (it already is for the sax app); names are turned into private `@bimah.local` addresses.
 3. Publish the folder with GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
 
 ## How it works
-- **Accounts:** a tutor creates an account (username + password), then adds each student with a name, parashah, date and a login for them.
-  The student just logs in. If the student already has an account, entering its username and password links it.
-- **Access:** row level security lets only a student and their tutor see that student's lessons and practice.
-  Recordings belong to the tutor and are readable by the tutor's students only.
+- **Login:** one name + one password per notebook (the student's name, in any language). Supabase needs an email, so the name
+  becomes a private address: plain English names stay readable (`noam@bimah.local`), any other name is hashed (`n-<sha256>@bimah.local`).
+  The app keeps its own login storage, so it never picks up the sax app's session on the same site.
+- **Access:** every table row and every recording belongs to one account; row level security lets each login see only its own notebook.
 - **Recordings** are stored in the private `bm-audio` bucket. Each file is downloaded once per device and kept on the device (IndexedDB),
   so daily replays use no bandwidth and work offline.
 - **Text:** Sefaria doesn't allow direct browser requests from other sites, so the text ships with the app.
