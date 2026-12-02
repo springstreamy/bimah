@@ -44,6 +44,10 @@ const I18N = {
     quizNeedRec: 'Record at least 2 of these ta’amim (Ta’amim tab) to use the quiz.',
     recTooShort: 'Nothing was recorded (too short or silent). Check that the browser may use the microphone, then try again.',
     recStarting: 'Starting…', recDelete: 'Delete this recording?',
+    nav_verses: 'Verses', versesTitle: 'Verses of the reading', versesIntro: 'Record or upload each verse once. Homework tasks play these recordings.',
+    weekOnly: 'This week’s verses', showAll: 'All verses', chapterN: 'Chapter {c}', planLbl: 'Each verse, every day:', perVersePerDay: 'per verse, per day',
+    stepsToday: '{n}/{m} steps today', verseDoneToast: '✅ Verse {r} is done for today', allVersesDone: '🏆 All verses are done for today!',
+    openVersesTab: 'Record them in the Verses tab', prevV: '← Previous', nextV: 'Next →', needStep: 'Set at least one step above 0',
     shalomAnon: 'Shalom!', nameFixed: '(this is also the login name)',
     shalom: 'Shalom, {name}!', daysToBM: 'days to the bar mitzvah', dayStreak: 'day streak', weekPracticed: 'of this week’s practice',
     lastNotes: '📝 From the lesson · {d}', todaysPractice: 'Today’s practice', doneOf: '{n}/{m} done', nextLesson: 'Next lesson', today: 'Today', toSchedule: 'to be scheduled',
@@ -113,6 +117,10 @@ const I18N = {
     quizNeedRec: 'כדי להשתמש בחידון צריך להקליט לפחות 2 מהטעמים האלה (לשונית “טעמים”).',
     recTooShort: 'לא הוקלט כלום (קצר מדי או שקט). בדקו שהדפדפן רשאי להשתמש במיקרופון ונסו שוב.',
     recStarting: 'מתחיל…', recDelete: 'למחוק את ההקלטה?',
+    nav_verses: 'פסוקים', versesTitle: 'פסוקי הקריאה', versesIntro: 'מקליטים או מעלים כל פסוק פעם אחת. משימות הבית משמיעות את ההקלטות האלה.',
+    weekOnly: 'הפסוקים של השבוע', showAll: 'כל הפסוקים', chapterN: 'פרק {c}', planLbl: 'כל פסוק, בכל יום:', perVersePerDay: 'לכל פסוק, בכל יום',
+    stepsToday: '{n}/{m} צעדים היום', verseDoneToast: '✅ פסוק {r} הושלם להיום', allVersesDone: '🏆 כל הפסוקים הושלמו היום!',
+    openVersesTab: 'מקליטים אותם בלשונית “פסוקים”', prevV: '→ הקודם', nextV: 'הבא ←', needStep: 'צריך לפחות צעד אחד גדול מ־0',
     shalomAnon: 'שלום!', nameFixed: '(זה גם השם לכניסה)',
     shalom: 'שלום, {name}!', daysToBM: 'ימים לבר המצווה', dayStreak: 'ימים ברצף', weekPracticed: 'מהתרגול השבוע',
     lastNotes: '📝 מהשיעור · {d}', todaysPractice: 'התרגול של היום', doneOf: '{n}/{m} בוצעו', nextLesson: 'השיעור הבא', today: 'היום', toSchedule: 'טרם נקבע',
@@ -288,7 +296,7 @@ async function loadData() {
   const [book, lessons, logs, states, tracks] = await Promise.all([
     q(sb.from('bm_books').select('*').eq('user_id', uidv)),
     q(sb.from('bm_lessons').select('*').eq('user_id', uidv).order('date')),
-    fetchAll('bm_logs', 'id,task_id,day,stage,created_at'),
+    fetchAll('bm_logs', 'id,task_id,day,stage,verse,created_at'),
     q(sb.from('bm_task_state').select('*').eq('user_id', uidv)),
     q(sb.from('bm_tracks').select('*').eq('user_id', uidv)),
   ]);
@@ -327,14 +335,13 @@ const currentLesson = (ls = S.lessons) => { const past = ls.filter(l => l.date <
 const prevLesson = () => { const ls = S.lessons.filter(l => l.date < TODAY); return ls[ls.length - 1]; };
 const findTask = id => { for (const l of S.lessons) { const x = (l.tasks || []).find(k => k.id === id); if (x) return { task: x, lesson: l }; } return {}; };
 const reps = (tid, date, logs = S.logs) => logs.filter(l => l.task_id === tid && (!date || l.day === date)).length;
-const taskDone = (x, date = TODAY) => x.freq === 'once' ? reps(x.id) > 0 : reps(x.id, date) >= x.target;
-function tState(x) { return S.taskState[x.id] || defaultState(x); }
-function defaultState(x) { const i = x.startStage ? STAGES.findIndex(st => st.id === x.startStage) : 0; return { stage: STAGES[i].id, mastered: STAGES.slice(0, i).map(st => st.id) }; }
+const taskDone = (x, date = TODAY) => x.type === 'verses' ? (p => p.max > 0 && p.got >= p.max)(verseTaskProgress(x, date)) : x.freq === 'once' ? reps(x.id) > 0 : reps(x.id, date) >= x.target;
 function lessonDays(L) { const d = []; for (let i = 1; i <= 7; i++) { const x = addDays(L.date, i); if (x > TODAY) break; d.push(x); } return d; }
 function weekPct(L, logs = S.logs) {
   if (!L) return 0; const days = lessonDays(L); let got = 0, max = 0;
   (L.tasks || []).forEach(x => {
-    if (x.freq === 'once') { max += 1; got += reps(x.id, null, logs) > 0 ? 1 : 0; }
+    if (x.type === 'verses') days.forEach(d => { const pr = verseTaskProgress(x, d, logs); max += 1; got += pr.max ? pr.got / pr.max : 0; });
+    else if (x.freq === 'once') { max += 1; got += reps(x.id, null, logs) > 0 ? 1 : 0; }
     else days.forEach(d => { max += 1; got += Math.min(1, reps(x.id, d, logs) / x.target); });
   });
   return max ? Math.round(got / max * 100) : 0;
@@ -347,24 +354,41 @@ function streak(logs = S.logs) {
 }
 const learnedTaamim = () => [...new Set(S.lessons.flatMap(l => l.new_taamim || []))];
 const learnedBefore = id => S.lessons.filter(l => l.date < TODAY).some(l => (l.new_taamim || []).includes(id));
+// how far a verse has got, from the practice log: 1 heard · 2 sang along · 3 read alone · 4 read from the scroll
 function verseLevel(v) {
   let lvl = 0;
-  S.lessons.forEach(l => (l.tasks || []).forEach(x => {
-    if (x.type === 'verses' && x.verses && S.text) {
-      const a = S.text.idx[x.verses[0]], b = S.text.idx[x.verses[1]];
-      if (a != null && b != null && v.i >= a && v.i <= b) lvl = Math.max(lvl, tState(x).mastered.length);
-    }
-  }));
+  S.logs.forEach(l => { if (l.verse === v.key) lvl = Math.max(lvl, STAGES.findIndex(st => st.id === l.stage) + 1); });
   return lvl;
 }
 function taskTitle(x) {
   if (x.title) return x.title;
   if (x.type === 'taam') return t('title_taam', { list: x.taamim.map(tName).join(', ') });
   if (x.type === 'hunt') return t('title_hunt', { ref: refLabel(x.verses) });
-  if (x.type === 'verses') return t(x.startStage === 'scroll' ? 'title_review' : 'title_verses', { ref: refLabel(x.verses) });
+  if (x.type === 'verses') return t(isReview(x) ? 'title_review' : 'title_verses', { ref: refLabel(x.verses) });
   return t('type_custom');
 }
 const ICON = { taam: '🎵', hunt: '🔍', verses: '📖', custom: '✅' };
+
+// Verse tasks: every verse in the range gets the same daily sequence, e.g. {listen: 4, along: 4, solo: 10}.
+// (Tasks saved before sequences existed read as target× each of listen/along/solo, or scroll for reviews.)
+function planOf(x) {
+  if (x.plan) return x.plan;
+  const n = x.target || 3;
+  return x.startStage === 'scroll' ? { scroll: n } : { listen: n, along: n, solo: n };
+}
+const stepsOf = x => STAGES.filter(st => (planOf(x)[st.id] || 0) > 0);
+const isReview = x => x.type === 'verses' && stepsOf(x).length > 0 && stepsOf(x).every(st => st.id === 'scroll');
+const planSummary = x => stepsOf(x).map(st => `<span class="plan-step">${st.icon} ${sLabel(st)} ×${planOf(x)[st.id]}</span>`).join(`<span class="plan-arrow">${isHe() ? '←' : '→'}</span>`);
+const vreps = (x, vk, mode, day = TODAY) => S.logs.filter(l => l.task_id === x.id && l.verse === vk && l.stage === mode && l.day === day).length;
+const verseDoneToday = (x, v) => stepsOf(x).every(st => vreps(x, v.key, st.id) >= planOf(x)[st.id]);
+const nextStep = (x, v) => stepsOf(x).find(st => vreps(x, v.key, st.id) < planOf(x)[st.id]) || stepsOf(x)[stepsOf(x).length - 1];
+function verseTaskProgress(x, day = TODAY, logs = S.logs) {
+  const plan = planOf(x); const L = logs.filter(l => l.task_id === x.id && l.day === day); let got = 0, max = 0;
+  slice(S.text, x.verses).forEach(v => stepsOf(x).forEach(st => {
+    const need = plan[st.id]; max += need; got += Math.min(need, L.filter(l => l.verse === v.key && l.stage === st.id).length);
+  }));
+  return { got, max };
+}
 
 // Phrases: ta'amim recorded the way they are sung together. Stored on the notebook (bm_books.taam_groups).
 const PRESET_PHRASES = [
@@ -440,12 +464,14 @@ document.addEventListener('play', e => {
 }, true));
 document.addEventListener('ended', e => {
   const a = e.target; if (!(a instanceof HTMLMediaElement) || !a.dataset.repTask) return;
-  addRep(a.dataset.repTask, a.dataset.repStage || 'listen'); toast(t('plusRound')); softRender();
+  const vk = a.dataset.repVerse; addRep(a.dataset.repTask, a.dataset.repStage || 'listen', vk); toast(t('plusRound'));
+  if (vk) { const { task: x } = findTask(a.dataset.repTask); if (x) afterVerseStep(x, vk); }
+  softRender();
 }, true);
 
 // ───────────────────────── writes
-async function addRep(tid, stage) {
-  const row = { id: uid(), user_id: S.user.id, task_id: tid, day: TODAY, stage };
+async function addRep(tid, stage, verse) {
+  const row = { id: uid(), user_id: S.user.id, task_id: tid, day: TODAY, stage, ...(verse ? { verse } : {}) };
   S.logs.push({ ...row, created_at: new Date().toISOString() });
   try { await q(sb.from('bm_logs').insert(row)); } catch (e) { S.logs = S.logs.filter(l => l.id !== row.id); fail(e); render(); }
 }
@@ -455,9 +481,20 @@ async function removeReps(tid, onlyLast, anyDay) {
   const before = S.logs; S.logs = S.logs.filter(l => !kill.includes(l.id));
   try { await q(sb.from('bm_logs').delete().in('id', kill)); } catch (e) { S.logs = before; fail(e); render(); }
 }
-async function saveState(x, st) {
-  S.taskState[x.id] = st;
-  try { await q(sb.from('bm_task_state').upsert({ user_id: S.user.id, task_id: x.id, stage: st.stage, mastered: st.mastered, updated_at: new Date().toISOString() })); } catch (e) { fail(e); }
+async function removeVerseRep(x, vk, mode) {
+  const mine = S.logs.filter(l => l.task_id === x.id && l.verse === vk && l.stage === mode && l.day === TODAY);
+  const last = mine[mine.length - 1]; if (!last) return;
+  S.logs = S.logs.filter(l => l.id !== last.id);
+  try { await q(sb.from('bm_logs').delete().eq('id', last.id)); } catch (e) { S.logs.push(last); fail(e); render(); }
+}
+// after a verse step is counted: move on to the next step, or to the next unfinished verse
+function afterVerseStep(x, vk) {
+  const ui = vUI(x); const vs = taskVerses(x); const v = vs.find(w => w.key === vk); if (!v) return;
+  if (verseDoneToday(x, v)) {
+    const next = vs.slice(vs.indexOf(v) + 1).find(w => !verseDoneToday(x, w)) || vs.find(w => !verseDoneToday(x, w));
+    if (next) { toast(t('verseDoneToast', { r: verseLabel(v) })); ui.cur = next.key; } else toast(t('allVersesDone'));
+    ui.mode = null;
+  } else if (ui.mode && vreps(x, vk, ui.mode) >= planOf(x)[ui.mode]) ui.mode = null;
 }
 async function updateBook(fields) {
   Object.assign(S.book, fields);
@@ -481,6 +518,7 @@ function render() {
     else if (!S.book) html = vLogin();
     else if (r[0] === 'task') html = vTask(r[1]);
     else if (r[0] === 'lesson') html = vLesson();
+    else if (r[0] === 'verses') html = vVersesTab();
     else if (r[0] === 'history') html = vHistory();
     else if (r[0] === 'taamim') html = vLibrary();
     else if (r[0] === 'settings') html = vSettings();
@@ -491,7 +529,7 @@ function render() {
   const inBook = !S.loading && !!S.book;
   document.body.classList.toggle('has-nav', inBook);
   document.body.classList.toggle('wide', r[0] === 'lesson');
-  $('#bottomnav').innerHTML = !inBook ? '' : [['home', '🏠'], ['lesson', '🧑‍🏫'], ['history', '🗓️'], ['taamim', '🎵'], ['settings', '👤']]
+  $('#bottomnav').innerHTML = !inBook ? '' : [['home', '🏠'], ['lesson', '🧑‍🏫'], ['verses', '📜'], ['taamim', '🎵'], ['history', '🗓️'], ['settings', '👤']]
     .map(([k, i]) => `<a href="#/${k}" class="${(r[0] || 'home') === k || (k === 'home' && r[0] === 'task') ? 'active' : ''}"><span>${i}</span>${t('nav_' + (k === 'settings' ? 'profile' : k))}</a>`).join('');
 }
 function renderTop() {
@@ -575,9 +613,11 @@ function taskCard(x) {
   const r = reps(x.id, TODAY); const done = taskDone(x);
   let sub = '';
   if (x.type === 'taam' || x.type === 'hunt') sub = `<div class="chips">${x.taamim.map(chip).join('')}</div>`;
-  if (x.type === 'verses') { const st = tState(x); sub = `<div class="stage-mini">${STAGES.map(s => `<span class="${st.mastered.includes(s.id) ? 'm' : s.id === st.stage ? 'cur' : ''}" title="${sLabel(s)}">${s.icon}</span>`).join('')}<em>${refLabel(x.verses)} · ${sLabel(STAGES.find(s => s.id === st.stage))}</em></div>`; }
+  if (x.type === 'verses') sub = `<div class="plan-line small">${planSummary(x)}</div>`;
   if (x.type === 'custom' && x.desc) sub = `<div class="muted small" dir="auto">${esc(x.desc)}</div>`;
-  const prog = x.freq === 'once' ? `<span class="pill ${done ? 'ok' : ''}">${done ? t('done') : t('once')}</span>` : `<div class="dots">${dots(r, x.target)}</div>`;
+  const vp = x.type === 'verses' ? verseTaskProgress(x) : null;
+  const prog = vp ? `<span class="pill ${done ? 'ok' : vp.got ? 'cur' : ''}">${vp.max ? Math.round(vp.got / vp.max * 100) : 0}%</span>`
+    : x.freq === 'once' ? `<span class="pill ${done ? 'ok' : ''}">${done ? t('done') : t('once')}</span>` : `<div class="dots">${dots(r, x.target)}</div>`;
   return `<a class="task-card ${done ? 'done' : ''}" href="#/task/${x.id}">
     <div class="ticon ${x.type}">${ICON[x.type]}</div>
     <div class="tbody"><div class="ttype">${t('type_' + x.type)}</div><div class="ttitle" dir="auto">${esc(taskTitle(x))}</div>${sub}</div>
@@ -586,6 +626,10 @@ function taskCard(x) {
 
 // ───────────────────────── task page
 function roundsCtl(x) {
+  if (x.type === 'verses') {
+    const pr = verseTaskProgress(x); const pct = pr.max ? Math.round(pr.got / pr.max * 100) : 0;
+    return `<div class="rounds"><div class="meter grow"><div style="width:${pct}%;background:var(--green)"></div></div><span class="rcount">${t('stepsToday', { n: pr.got, m: pr.max })}</span></div>`;
+  }
   if (x.freq === 'once') {
     const d = reps(x.id) > 0;
     return `<div class="rounds"><span class="pill ${d ? 'ok' : ''}">${d ? t('done') : t('notYet')}</span><button class="btn small ghost" data-act="once-toggle" data-task="${x.id}">${d ? t('undo') : t('markDone')}</button></div>`;
@@ -616,48 +660,38 @@ function textPanel(verses, { tikkun = false, clickable = false, taskId = '', dec
     </div></div>`;
 }
 
-// ── verses task
-function vUI(x) { return UI.verse[x.id] || (UI.verse[x.id] = { stage: tState(x).stage, tempo: 1, sel: 'all' }); }
+// ── verses task: one verse in focus (text, play bar, step counters) and the list of all verses below
+function vUI(x) { return UI.verse[x.id] || (UI.verse[x.id] = { cur: null, mode: null, tempo: 1 }); }
 const taskVerses = x => slice(S.text, x.verses);
-const selVerses = x => { const ui = vUI(x); const vs = taskVerses(x); return ui.sel === 'all' ? vs : vs.filter(v => v.key === ui.sel); };
+function curVerse(x) { const ui = vUI(x); const vs = taskVerses(x); return vs.find(v => v.key === ui.cur) || vs.find(v => !verseDoneToday(x, v)) || vs[0]; }
 function vVerses(x) {
-  const st = tState(x); const ui = vUI(x); const stage = STAGES.find(s => s.id === ui.stage);
-  const curIdx = STAGES.findIndex(s => s.id === st.stage);
-  const vs = taskVerses(x); const sel = selVerses(x);
-  const rec = sel.filter(v => S.tracks[trackKey('verse', v.key)]).length;
-  const counts = ui.stage === 'listen' || ui.stage === 'along';
-  const bars = sel.map((v, i) => playBar(trackKey('verse', v.key), sel.length > 1 ? verseLabel(v) : '',
-    `data-verse="${v.i}" data-rate="${ui.tempo}"${counts && i === sel.length - 1 ? ` data-rep-task="${x.id}" data-rep-stage="${ui.stage}"` : ''}`)).join('');
-  const isLast = ui.stage === 'scroll'; const mastered = st.mastered.includes(ui.stage);
+  const ui = vUI(x); const vs = taskVerses(x); const steps = stepsOf(x); const plan = planOf(x);
+  if (!vs.length || !steps.length) return `<p class="card muted">—</p>`;
+  const v = curVerse(x); const idx = vs.indexOf(v);
+  const mode = steps.find(st => st.id === ui.mode) || nextStep(x, v);
+  const auto = mode.id === 'listen' || mode.id === 'along';
+  const bar = playBar(trackKey('verse', v.key), '', `data-verse="${v.i}" data-rate="${ui.tempo}"${auto ? ` data-rep-task="${x.id}" data-rep-stage="${mode.id}" data-rep-verse="${v.key}"` : ''}`);
   return `
-  <div class="stages">${STAGES.map((s, i) => `<button class="stage ${s.id === ui.stage ? 'active' : ''} ${st.mastered.includes(s.id) ? 'mastered' : ''} ${i > curIdx ? 'locked' : ''}" data-act="stage" data-task="${x.id}" data-stage="${s.id}"><span class="si">${st.mastered.includes(s.id) ? '✓' : i > curIdx ? '🔒' : s.icon}</span>${sLabel(s)}</button>`).join('')}</div>
-  <p class="stage-desc">${stage.icon} ${sDesc(stage)}</p>
-  ${vs.length > 1 ? `<div class="vsel"><button class="${ui.sel === 'all' ? 'on' : ''}" data-act="v-sel" data-task="${x.id}" data-v="all">${t('all')}</button>${vs.map(v => `<button class="${ui.sel === v.key ? 'on' : ''}" data-act="v-sel" data-task="${x.id}" data-v="${v.key}">${verseLabel(v)}</button>`).join('')}</div>` : ''}
-  ${textPanel(sel, { tikkun: ui.stage === 'scroll' })}
-  <div class="player">
-    ${rec ? `<div class="pbars">${bars}</div>` : `<p class="muted small">${t('versesNotRecorded')}</p>`}
-    <div class="prow">
-      ${ui.stage === 'scroll' ? `<button class="btn primary" data-act="peek">${t('peek')}</button>` : ''}
-      ${rec > 1 ? `<button class="btn" data-act="v-play" data-task="${x.id}">${t('playAll')}</button>` : ''}
-      <label class="tempo" dir="ltr">🐢 <input type="range" min="0.6" max="1.3" step="0.05" value="${ui.tempo}" data-bind="tempo" data-task="${x.id}"> 🐇</label>
-      ${sel.length > 1 ? `<span class="src">${t('recordedN', { n: rec, m: sel.length })}</span>` : ''}
+  <p class="plan-line">${t('planLbl')} ${planSummary(x)}</p>
+  <div class="card vfocus" id="vfocus">
+    <div class="vf-nav">
+      <button class="btn small ghost" data-act="vf-go" data-task="${x.id}" data-v="${idx > 0 ? vs[idx - 1].key : ''}" ${idx > 0 ? '' : 'disabled'}>${t('prevV')}</button>
+      <b>${t('verseN', { r: verseLabel(v) })} <span class="muted small">· ${idx + 1}/${vs.length}</span></b>
+      <button class="btn small ghost" data-act="vf-go" data-task="${x.id}" data-v="${idx < vs.length - 1 ? vs[idx + 1].key : ''}" ${idx < vs.length - 1 ? '' : 'disabled'}>${t('nextV')}</button>
     </div>
+    ${textPanel([v], { tikkun: mode.id === 'scroll' })}
+    ${bar}
+    <div class="prow">${mode.id === 'scroll' ? `<button class="btn small" data-act="peek">${t('peek')}</button>` : ''}
+      <label class="tempo" dir="ltr">🐢 <input type="range" min="0.6" max="1.3" step="0.05" value="${ui.tempo}" data-bind="tempo" data-task="${x.id}"> 🐇</label></div>
+    <p class="stage-desc">${mode.icon} ${sDesc(mode)}</p>
+    <div class="steps">${steps.map(st => { const n = vreps(x, v.key, st.id), need = plan[st.id]; return `<div class="stepc ${st.id === mode.id ? 'on' : ''} ${n >= need ? 'met' : ''}">
+      <button class="stepc-main" data-act="vs-mode" data-task="${x.id}" data-mode="${st.id}"><span class="si">${n >= need ? '✓' : st.icon}</span><span>${sLabel(st)}</span><b>${n}/${need}</b></button>
+      <div class="stepper sm"><button data-act="vs-minus" data-task="${x.id}" data-mode="${st.id}" ${n ? '' : 'disabled'} aria-label="−1">−</button><button class="plus" data-act="vs-plus" data-task="${x.id}" data-mode="${st.id}" aria-label="+1">＋</button></div>
+    </div>`; }).join('')}</div>
   </div>
-  <div class="master-row">${mastered && isLast ? `<span class="pill ok big">${t('scrollMastered')}</span>`
-    : mastered ? `<span class="muted small">${t('stageMastered')}</span>`
-    : `<button class="btn success" data-act="master" data-task="${x.id}">${isLast ? t('gotStage') : t('gotStageNext')}</button>`}</div>`;
-}
-async function playVerseSeq(x) { // plays the recorded verses one after another, lighting up each
-  const ui = vUI(x);
-  for (const v of selVerses(x)) {
-    let url = null; try { url = await trackUrl(trackKey('verse', v.key)); } catch (e) { url = null; }
-    if (!url) continue;
-    const ve = () => document.getElementById('v-' + v.i);
-    const ok = await Player.playUrl(url, ui.tempo, () => { const e = ve(); if (e) { e.classList.add('active'); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
-    if (ve()) ve().classList.remove('active');
-    if (!ok || !UI.playing) return false;
-  }
-  return true;
+  <div class="card vlist">${vs.map(w => { const done = verseDoneToday(x, w); return `<button class="vrow2 ${w === v ? 'cur' : ''} ${done ? 'done' : ''}" data-act="vf-go" data-task="${x.id}" data-v="${w.key}">
+    <span class="vl">${done ? '✓ ' : ''}${verseLabel(w)}</span><span class="vt" lang="he" dir="rtl">${esc(strip(w.t).split(' ').slice(0, 5).join(' '))}…</span>
+    <span class="vc">${steps.map(st => `<i class="${vreps(x, w.key, st.id) >= plan[st.id] ? 'm' : ''}">${st.icon}${vreps(x, w.key, st.id)}/${plan[st.id]}</i>`).join('')}${S.tracks[trackKey('verse', w.key)] ? '' : ' <i class="norec">🎙✗</i>'}</span></button>`; }).join('')}</div>`;
 }
 
 // ── ta'am task
@@ -737,7 +771,7 @@ function draft() {
     const [r0, r1] = readingRange(S.book, S.text);
     if (todayL) d = { day: TODAY, editingId: todayL.id, from: todayL.verses_from || r0, to: todayL.verses_to || r0, taamim: [...(todayL.new_taamim || [])], notes: todayL.notes || '', tasks: (todayL.tasks || []).map(x => ({ ...x })) };
     else {
-      const ends = S.lessons.flatMap(l => (l.tasks || []).filter(x => x.type === 'verses' && x.startStage !== 'scroll').map(x => S.text.idx[x.verses[1]])).filter(i => i != null);
+      const ends = S.lessons.flatMap(l => (l.tasks || []).filter(x => x.type === 'verses' && !isReview(x)).map(x => S.text.idx[x.verses[1]])).filter(i => i != null);
       const rv = readingVerses(); const lastI = rv[rv.length - 1].i;
       const startI = Math.min(ends.length ? Math.max(...ends) + 1 : rv[0].i, lastI);
       d = { day: TODAY, editingId: null, from: S.text.verses[startI].key, to: S.text.verses[Math.min(startI + 2, lastI)].key, taamim: [], notes: '', tasks: [] };
@@ -756,9 +790,9 @@ function suggestTasks(d) {
     const huntFrom = S.text.verses[Math.max(S.text.idx[r0], S.text.idx[d.to] - 9)].key;
     out.push({ id: shortId(), type: 'hunt', taamim: [...d.taamim], verses: [huntFrom, d.to], target: 1, freq: 'once' });
   }
-  out.push({ id: shortId(), type: 'verses', verses: [d.from, d.to], target: 3, freq: 'daily' });
+  out.push({ id: shortId(), type: 'verses', verses: [d.from, d.to], plan: { listen: 3, along: 3, solo: 3 }, freq: 'daily' });
   const fi = S.text.idx[d.from], ri = S.text.idx[r0];
-  if (fi > ri) out.push({ id: shortId(), type: 'verses', verses: [r0, S.text.verses[fi - 1].key], target: 1, freq: 'daily', startStage: 'scroll' });
+  if (fi > ri) out.push({ id: shortId(), type: 'verses', verses: [r0, S.text.verses[fi - 1].key], plan: { scroll: 1 }, freq: 'daily' });
   return out;
 }
 function vLesson() {
@@ -798,14 +832,22 @@ function builderTask(x, i) {
   let tracks = '';
   if (x.type === 'taam') tracks = x.taamim.map(id => trackRow(trackKey('taam', id), `<span class="he-mark" lang="he">${glyph(id)}</span> ${esc(tName(id))}`)).join('')
     + phrasesFor(x.taamim).map(g => trackRow(trackKey('group', g.id), `<span class="he-mark" lang="he">${phraseGlyphs(g.taamim)}</span>`, `<span lang="he" dir="rtl">${phraseHe(g.taamim)}</span>`)).join('');
-  if (x.type === 'verses') tracks = slice(S.text, x.verses).map(v => trackRow(trackKey('verse', v.key), t('verseN', { r: verseLabel(v) }), `<span lang="he" dir="rtl">${esc(strip(v.t).split(' ').slice(0, 5).join(' '))}…</span>`)).join('');
+  if (x.type === 'verses') {
+    const rv = readingVerses(); const plan = planOf(x); const vs = slice(S.text, x.verses);
+    const opts = sel => rv.map(v => `<option value="${v.key}" ${v.key === sel ? 'selected' : ''}>${verseLabel(v)} · ${esc(strip(v.t).split(' ').slice(0, 3).join(' '))}</option>`).join('');
+    const recd = vs.filter(v => S.tracks[trackKey('verse', v.key)]).length;
+    tracks = `<div class="vplan">
+      <div class="row wrap"><label class="grow">${t('fromVerse')}<select data-bind="dt.vfrom" data-i="${i}">${opts(x.verses[0])}</select></label><label class="grow">${t('toVerse')}<select data-bind="dt.vto" data-i="${i}">${opts(x.verses[1])}</select></label></div>
+      <div class="plan-inputs">${STAGES.map(st => `<label class="tgt">${st.icon} ${sLabel(st)} ×<input type="number" min="0" max="30" data-bind="dt.plan.${st.id}" data-i="${i}" value="${plan[st.id] || 0}"></label>`).join('')}<span class="muted small">${t('perVersePerDay')}</span></div>
+      <div class="muted small">🎙 ${t('recordedN', { n: recd, m: vs.length })}${recd < vs.length ? ` · <a href="#/verses">${t('openVersesTab')}</a>` : ''}</div></div>`;
+  }
   if (x.type === 'custom') tracks = trackRow(trackKey('task', x.id), '🎧', '');
-  const meta = [t('type_' + x.type), x.verses ? refLabel(x.verses) : '', x.startStage ? t('startsScroll') : ''].filter(Boolean).join(' · ');
+  const meta = [t('type_' + x.type), x.verses && x.type !== 'verses' ? refLabel(x.verses) : ''].filter(Boolean).join(' · ');
   return `<div class="btask">
     <div class="btask-top"><span class="ticon ${x.type}">${ICON[x.type]}</span>
       <div class="grow">${x.type === 'custom' ? `<input data-bind="dt.title" data-i="${i}" value="${esc(x.title || '')}" placeholder="${esc(t('taskTitlePh'))}">` : `<b>${esc(taskTitle(x))}</b>`}<div class="muted small">${meta}</div>
         ${x.type === 'custom' ? `<input data-bind="dt.desc" data-i="${i}" value="${esc(x.desc || '')}" placeholder="${esc(t('instructions'))}">` : ''}</div>
-      ${x.freq === 'daily' ? `<label class="tgt">×<input type="number" min="1" max="10" data-bind="dt.target" data-i="${i}" value="${x.target}">${t('perDay')}</label>` : `<span class="pill">${t('once')}</span>`}
+      ${x.type === 'verses' ? '' : x.freq === 'daily' ? `<label class="tgt">×<input type="number" min="1" max="10" data-bind="dt.target" data-i="${i}" value="${x.target}">${t('perDay')}</label>` : `<span class="pill">${t('once')}</span>`}
       <button class="icon-btn" data-act="d-del" data-i="${i}" aria-label="✕">✕</button></div>
     ${tracks ? `<div class="btracks">${tracks}</div>` : ''}
   </div>`;
@@ -825,14 +867,40 @@ function heatmap(L) {
   const days = lessonDays(L);
   if (!days.length) return `<p class="muted">${t('noDays')}</p>`;
   return `<div class="heat-wrap"><table class="heat"><thead><tr><th></th>${days.map(d => `<th class="${d === TODAY ? 'today' : ''}">${wd(d)}<br><span>${fmt(d, { day: 'numeric', month: 'numeric' })}</span></th>`).join('')}</tr></thead><tbody>
-  ${(L.tasks || []).map(x => `<tr><td class="tname"><a href="#/task/${x.id}">${ICON[x.type]} ${esc(taskTitle(x))}</a><span class="muted small">${x.freq === 'once' ? t('once') : `${x.target}×${t('perDay')}`}${x.type === 'verses' ? ` · ${sLabel(STAGES.find(s => s.id === tState(x).stage))}` : ''}</span></td>
+  ${(L.tasks || []).map(x => `<tr><td class="tname"><a href="#/task/${x.id}">${ICON[x.type]} ${esc(taskTitle(x))}</a><span class="muted small">${x.type === 'verses' ? planSummary(x) : x.freq === 'once' ? t('once') : `${x.target}×${t('perDay')}`}</span></td>
     ${days.map(d => { const n = reps(x.id, d);
+      if (x.type === 'verses') { const pr = verseTaskProgress(x, d); const f = pr.max ? pr.got / pr.max : 0; return `<td><span class="cell l${f === 0 ? 0 : f >= 1 ? 3 : f >= .5 ? 2 : 1}">${f ? Math.round(f * 100) : ''}</span></td>`; }
       if (x.freq === 'once') return `<td><span class="cell ${n ? 'l3' : 'l0'}">${n ? '✓' : ''}</span></td>`;
       const lvl = n === 0 ? 0 : n >= x.target ? 3 : n / x.target >= .5 ? 2 : 1; return `<td><span class="cell l${lvl}">${n || ''}</span></td>`; }).join('')}</tr>`).join('')}
   </tbody></table></div><div class="legend"><span class="cell l0"></span>${t('none')} <span class="cell l1"></span>${t('started')} <span class="cell l2"></span>${t('half')} <span class="cell l3"></span>${t('met')}</div>`;
 }
 
 // ───────────────────────── history / library / settings
+function vVersesTab() {
+  const rv = readingVerses(); const L = currentLesson();
+  const week = new Set(((L && L.tasks) || []).filter(x => x.type === 'verses').flatMap(x => taskVerses(x).map(v => v.key)));
+  if (UI.versesWeek == null) UI.versesWeek = week.size > 0;
+  const list = UI.versesWeek && week.size ? rv.filter(v => week.has(v.key)) : rv;
+  const recd = list.filter(v => S.tracks[trackKey('verse', v.key)]).length;
+  const chapters = [...new Set(list.map(v => v.c))];
+  return `<div class="t-head"><div><h1 class="page-title">${t('versesTitle')}</h1><p class="muted">${t('versesIntro')}</p></div>
+    ${week.size ? `<div class="seg-btns"><button class="${UI.versesWeek ? 'on' : ''}" data-act="vt-week" data-v="1">${t('weekOnly')}</button><button class="${UI.versesWeek ? '' : 'on'}" data-act="vt-week" data-v="0">${t('showAll')}</button></div>` : ''}</div>
+  <p class="muted small">${t('recordedN', { n: recd, m: list.length })}</p>
+  ${chapters.map(c => `<h3 class="group">${t('chapterN', { c: isHe() ? heb(c) : c })}</h3><div class="card">${list.filter(v => v.c === c).map(v => verseRec(v, week.has(v.key))).join('')}</div>`).join('')}`;
+}
+function verseRec(v, inWeek) {
+  const key = trackKey('verse', v.key); const has = !!S.tracks[key]; const recNow = UI.recKey === key; const up = UI.uploading === key;
+  return `<div class="vrec ${recNow ? 'is-rec' : ''}">
+    <div class="vrec-head"><b class="vl">${verseLabel(v)}</b>${inWeek && !UI.versesWeek ? `<span class="pill cur">${t('thisWeek')}</span>` : ''}
+      <span class="grow"></span>${up ? `<span class="pill cur">${t('uploading')}</span>` : ''}
+      ${has ? `<button class="icon-btn" data-act="mini-play" data-key="${esc(key)}" aria-label="▶">${UI.miniPlaying === key ? '■' : '▶'}</button>` : `<span class="muted small">${t('notRecorded')}</span>`}
+      <button class="btn small rec ${recNow ? 'recording' : ''}" data-act="tr-rec" data-key="${esc(key)}">${recNow ? t('stop') : t('record')}</button>
+      <label class="btn small ghost">${t('upload')}<input type="file" accept="audio/*" data-upload="${esc(key)}" hidden></label>
+      ${has ? `<button class="icon-btn" data-act="tr-del" data-key="${esc(key)}" aria-label="🗑">🗑</button>` : ''}</div>
+    <div class="vrec-text" lang="he" dir="rtl">${v.words.map(w => w.raw).filter(Boolean).join(' ')}</div>
+    ${recNow ? `<div class="recbar"><span class="dot"></span><span class="rtime" data-rtime>0:00</span><span class="meter-rec"><i data-meter></i></span></div>` : ''}
+  </div>`;
+}
 function vHistory() {
   const ls = S.lessons.slice().reverse(); const cur = currentLesson();
   return `<h1 class="page-title">${t('historyTitle')}</h1>
@@ -925,28 +993,19 @@ const ACT = {
   async 'once-toggle'(el) { const { task: x } = T(el); const pr = reps(x.id) ? removeReps(x.id, false, true) : addRep(x.id, 'manual'); render(); await pr; },
 
   // verses
-  stage(el) {
-    const { task: x } = T(el); const st = tState(x);
-    if (STAGES.findIndex(s => s.id === el.dataset.stage) > STAGES.findIndex(s => s.id === st.stage)) return toast(t('masterFirst'));
-    stopEverything(); vUI(x).stage = el.dataset.stage; render();
-  },
-  'v-sel'(el) { stopEverything(); vUI(T(el).task).sel = el.dataset.v; render(); },
-  async 'v-play'(el) {
-    const { task: x } = T(el);
-    if (UI.playing) { stopEverything(); render(); return; }
-    UI.playing = true; el.innerHTML = t('stop'); el.classList.add('busy');
-    const ok = await playVerseSeq(x); UI.playing = false;
-    const stg = vUI(x).stage;
-    if (ok && (stg === 'listen' || stg === 'along')) { addRep(x.id, stg); toast(stg === 'listen' ? t('niceListen') : t('niceSing')); }
-    render();
-  },
-  async master(el) {
-    const { task: x } = T(el); const st = { ...tState(x), mastered: [...tState(x).mastered] }; const ui = vUI(x);
-    if (!st.mastered.includes(ui.stage)) st.mastered.push(ui.stage);
-    const i = STAGES.findIndex(s => s.id === ui.stage);
-    if (i < STAGES.length - 1) { st.stage = STAGES[i + 1].id; ui.stage = st.stage; toast(t('unlocked', { s: sLabel(STAGES[i + 1]) })); }
-    else toast(t('amazing'));
-    const pr = saveState(x, st); render(); await pr;
+  'vf-go'(el) { if (!el.dataset.v) return; const { task: x } = T(el); const ui = vUI(x); stopEverything(); ui.cur = el.dataset.v; ui.mode = null; render(); const f = $('#vfocus'); if (f) f.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+  'vs-mode'(el) { const { task: x } = T(el); vUI(x).mode = el.dataset.mode; render(); },
+  async 'vs-plus'(el) { const { task: x } = T(el); const v = curVerse(x); const m = el.dataset.mode; const pr = addRep(x.id, m, v.key); vUI(x).mode = m; afterVerseStep(x, v.key); render(); await pr; },
+  async 'vs-minus'(el) { const { task: x } = T(el); const v = curVerse(x); const pr = removeVerseRep(x, v.key, el.dataset.mode); vUI(x).mode = el.dataset.mode; render(); await pr; },
+  'vt-week'(el) { UI.versesWeek = el.dataset.v === '1'; render(); },
+  async 'mini-play'(el) {
+    const k = el.dataset.key;
+    if (UI.miniPlaying === k) { Player.stop(); UI.miniPlaying = null; el.textContent = '▶'; return; }
+    document.querySelectorAll('[data-act="mini-play"]').forEach(b => { b.textContent = '▶'; });
+    UI.miniPlaying = k; el.textContent = '■';
+    let u = null; try { u = await trackUrl(k); } catch (e) {}
+    if (u) await Player.playUrl(u); else toast(t('noTrack'));
+    if (UI.miniPlaying === k) { UI.miniPlaying = null; const b = document.querySelector(`[data-act="mini-play"][data-key="${CSS.escape(k)}"]`); if (b) b.textContent = '▶'; }
   },
 
   // ta'amim
@@ -1108,14 +1167,23 @@ async function onChange(e) {
     if (field === 'to' && S.text.idx[d.from] > S.text.idx[d.to]) d.from = d.to;
     saveDraft(d); if (field !== 'notes') render(); return;
   }
-  if (scope === 'dt') { const d = draft(); const x = d.tasks[+el.dataset.i]; x[field] = field === 'target' ? Math.max(1, Math.min(10, +val || 1)) : val; saveDraft(d); }
+  if (scope === 'dt') {
+    const d = draft(); const x = d.tasks[+el.dataset.i];
+    if (b.startsWith('dt.plan.')) { x.plan = { ...planOf(x), [b.slice(8)]: Math.max(0, Math.min(30, +val || 0)) }; delete x.target; delete x.startStage; if (!stepsOf(x).length) toast(t('needStep')); }
+    else if (field === 'vfrom' || field === 'vto') {
+      x.verses = field === 'vfrom' ? [val, x.verses[1]] : [x.verses[0], val];
+      if (S.text.idx[x.verses[0]] > S.text.idx[x.verses[1]]) x.verses = field === 'vfrom' ? [val, val] : [val, val];
+    }
+    else x[field] = field === 'target' ? Math.max(1, Math.min(10, +val || 1)) : val;
+    saveDraft(d); if (field !== 'title' && field !== 'desc') render();
+  }
 }
 function onInput(e) {
   const el = e.target; const b = el.dataset && el.dataset.bind; if (!b) return;
   if (b === 'tempo') { const x = findTask(el.dataset.task).task; if (x) vUI(x).tempo = +el.value; document.querySelectorAll('audio[data-verse]').forEach(a => { a.dataset.rate = el.value; a.playbackRate = +el.value; }); return; }
   if (b === 'font') { lsSet('bmFont', +el.value); const s = $('.sample'); if (s) s.style.fontSize = el.value + 'px'; return; }
   if (b === 'd.notes') { const d = draft(); d.notes = el.value; saveDraft(d); return; }
-  if (b.startsWith('dt.') && el.type !== 'number') { const d = draft(); d.tasks[+el.dataset.i][b.slice(3)] = el.value; saveDraft(d); }
+  if ((b === 'dt.title' || b === 'dt.desc')) { const d = draft(); d.tasks[+el.dataset.i][b.slice(3)] = el.value; saveDraft(d); }
 }
 document.addEventListener('change', onChange);
 document.addEventListener('input', onInput);

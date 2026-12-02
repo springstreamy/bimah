@@ -56,6 +56,8 @@ create table if not exists public.bm_logs (
   created_at timestamptz not null default now()
 );
 create index if not exists bm_logs_user_day on public.bm_logs (user_id, day);
+-- the verse a round belongs to ('chapter:verse'), for verse tasks practiced verse by verse
+alter table public.bm_logs add column if not exists verse text;
 
 -- How far each verse task has got (listen → sing along → solo → scroll).
 create table if not exists public.bm_task_state (

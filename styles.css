@@ -337,3 +337,48 @@ audio { width: 100%; margin: 8px 0 0; height: 36px; }
 .ph-draft { font-size: 18px; min-height: 34px; padding: 6px 10px; background: var(--parchment); border-radius: 10px; margin-bottom: 10px; }
 .track { display: block; flex-wrap: nowrap; }
 .track .pbar { margin-top: 8px; }
+
+/* ───────── verse tasks: one verse in focus + list; Verses tab ───────── */
+.bottomnav a { max-width: 110px; font-size: 11px; }
+.plan-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: #4b5563; margin: 10px 0; }
+.plan-line.small { margin: 2px 0 0; font-size: 12px; }
+.plan-step { background: #eef3fa; color: var(--navy); border-radius: 999px; padding: 2px 9px; font-weight: 600; white-space: nowrap; }
+.plan-arrow { color: var(--muted); }
+.vfocus .vf-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.vfocus .textpanel { margin-bottom: 4px; }
+.vfocus .prow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
+.stepc { border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
+.stepc.on { border-color: var(--navy); box-shadow: 0 0 0 2px #dfe8f5; }
+.stepc.met { background: var(--green-soft); border-color: transparent; }
+.stepc-main { display: flex; align-items: center; gap: 6px; background: none; border: 0; font-weight: 600; font-size: 14px; cursor: pointer; color: var(--ink); padding: 0; text-align: start; }
+.stepc-main b { margin-inline-start: auto; font-size: 16px; }
+.stepc-main .si { font-size: 18px; }
+.stepper.sm { margin: 0; align-self: stretch; }
+.stepper.sm button { flex: 1; padding: 6px 0; }
+.vlist { display: flex; flex-direction: column; gap: 2px; padding: 8px; }
+.vrow2 { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 8px; background: none; border: 0; border-radius: 10px; padding: 8px; cursor: pointer; text-align: start; color: var(--ink); font-size: 13px; }
+.vrow2:hover { background: var(--parchment); }
+.vrow2.cur { background: #eef3fa; outline: 2px solid var(--navy-2); }
+.vrow2.done .vl { color: var(--green); }
+.vrow2 .vl { font-weight: 700; }
+.vrow2 .vt { font-family: var(--heb); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrow2 .vc { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.vrow2 .vc i { font-style: normal; font-size: 11px; background: #eef0f4; border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
+.vrow2 .vc i.m { background: var(--green-soft); color: #1d6b42; }
+.vrow2 .vc i.norec { background: var(--red-soft); color: #8f2e25; }
+@media (max-width: 520px) { .vrow2 { grid-template-columns: 48px 1fr; } .vrow2 .vc { grid-column: 1 / -1; justify-content: flex-start; } }
+.vrec { padding: 10px 0; border-top: 1px dashed var(--line); }
+.vrec:first-child { border-top: 0; }
+.vrec.is-rec { background: linear-gradient(90deg, transparent, var(--red-soft), transparent); border-radius: 10px; }
+.vrec-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vrec-head .grow { flex: 1; }
+.vrec-text { font-family: var(--heb); font-size: 22px; line-height: 1.9; margin-top: 4px; color: #2a1e10; }
+.seg-btns { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg-btns button { border: 0; background: #fff; padding: 7px 12px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--muted); }
+.seg-btns button.on { background: var(--navy); color: #fff; }
+.vplan { display: flex; flex-direction: column; gap: 8px; }
+.vplan select { font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; width: 100%; }
+.vplan label.grow { display: flex; flex-direction: column; font-size: 12px; font-weight: 600; color: var(--muted); gap: 3px; }
+.plan-inputs { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.plan-inputs .tgt input { width: 54px !important; padding: 5px 7px; }

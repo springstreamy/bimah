@@ -33,6 +33,9 @@ installable as an app (PWA), hosted on GitHub Pages.
 - **Recordings:** every ta'am, phrase (ta'amim sung together, e.g. מרכא טפחא מנח אתנחתא; common ones are one tap) and verse
   is recorded or uploaded by the user; nothing is synthesized. Recording prefers AAC (plays on every device), shows a live level meter,
   and rejects empty/silent clips. Every recording has a play bar.
+- **Verses:** the Verses tab lists the reading with each verse's text; record or upload each verse once there.
+  A verse task references a range and a daily sequence per verse (e.g. listen ×4 → sing along ×4 → read alone ×10 → from the scroll ×2);
+  the student works verse by verse and each step is counted per verse (`bm_logs.verse`).
 - **Storage:** recordings live in the private `bm-audio` bucket. Each file is downloaded once per device and kept on the device (IndexedDB),
   so daily replays use no bandwidth and work offline.
 - **Text:** Sefaria doesn't allow direct browser requests from other sites, so the text ships with the app.

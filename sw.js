@@ -1,7 +1,7 @@
 // Lets Bimah open as an installed app, and open even with no connection.
 // App files: network first, so updates show up right away; the saved copy is used only when offline.
 // Torah texts (texts/*.json) are cached as they are opened. Recordings are cached by the app itself (IndexedDB).
-const CACHE = 'bimah-v3';
+const CACHE = 'bimah-v4';
 const FILES = ['./', 'index.html', 'styles.css', 'config.js', 'parashot.js', 'taamim.js', 'audio.js', 'app.js',
   'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'];
